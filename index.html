@@ -1,0 +1,3360 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<!-- PWA / iOS Home Screen -->
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FinTrack">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f7f5f2">
+<meta name="application-name" content="FinTrack">
+<meta name="description" content="Ani's personal finance tracker">
+
+<!-- iOS icons — Tiger themed, yellow + black -->
+
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3C!-- Background: deep amber/orange --%3E%3Crect width='180' height='180' rx='38' fill='%23F5A800'/%3E%3C!-- Tiger stripes --%3E%3Crect x='28' y='0' width='14' height='180' rx='7' fill='%231a1200' opacity='0.35'/%3E%3Crect x='58' y='0' width='10' height='180' rx='5' fill='%231a1200' opacity='0.25'/%3E%3Crect x='112' y='0' width='14' height='180' rx='7' fill='%231a1200' opacity='0.35'/%3E%3Crect x='140' y='0' width='10' height='180' rx='5' fill='%231a1200' opacity='0.25'/%3E%3C!-- Tiger face circle --%3E%3Ccircle cx='90' cy='85' r='58' fill='%23F5A800'/%3E%3C!-- Ears --%3E%3Cpolygon points='48,42 62,72 34,72' fill='%23F5A800'/%3E%3Cpolygon points='52,48 62,68 42,68' fill='%23e8820a'/%3E%3Cpolygon points='132,42 118,72 146,72' fill='%23F5A800'/%3E%3Cpolygon points='128,48 118,68 138,68' fill='%23e8820a'/%3E%3C!-- Eyes --%3E%3Ccircle cx='72' cy='82' r='10' fill='%231a1200'/%3E%3Ccircle cx='108' cy='82' r='10' fill='%231a1200'/%3E%3Ccircle cx='75' cy='79' r='3.5' fill='white'/%3E%3Ccircle cx='111' cy='79' r='3.5' fill='white'/%3E%3C!-- Nose --%3E%3Cellipse cx='90' cy='100' rx='7' ry='5' fill='%231a1200'/%3E%3C!-- Mouth --%3E%3Cpath d='M83 105 Q90 113 97 105' stroke='%231a1200' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C!-- Forehead stripe --%3E%3Cpath d='M90 30 Q86 50 90 58 Q94 50 90 30' fill='%231a1200' opacity='0.5'/%3E%3C!-- Cheek stripes --%3E%3Cpath d='M46 90 Q58 88 62 95' stroke='%231a1200' stroke-width='3' fill='none' stroke-linecap='round' opacity='0.6'/%3E%3Cpath d='M134 90 Q122 88 118 95' stroke='%231a1200' stroke-width='3' fill='none' stroke-linecap='round' opacity='0.6'/%3E%3C!-- Whiskers --%3E%3Cline x1='30' y1='100' x2='68' y2='102' stroke='%231a1200' stroke-width='1.5' opacity='0.4'/%3E%3Cline x1='30' y1='108' x2='68' y2='106' stroke='%231a1200' stroke-width='1.5' opacity='0.4'/%3E%3Cline x1='150' y1='100' x2='112' y2='102' stroke='%231a1200' stroke-width='1.5' opacity='0.4'/%3E%3Cline x1='150' y1='108' x2='112' y2='106' stroke='%231a1200' stroke-width='1.5' opacity='0.4'/%3E%3C!-- AT text at bottom --%3E%3Ctext x='90' y='158' text-anchor='middle' font-family='Helvetica Neue' font-size='16' font-weight='800' fill='%231a1200' opacity='0.8' letter-spacing='1'%3EANI'S TRACKER%3C/text%3E%3C/svg%3E">
+
+<!-- Inline PWA manifest — updated theme color to tiger yellow -->
+
+<link rel="manifest" href="data:application/json,%7B%22name%22%3A%22Ani%27s%20Tracker%22%2C%22short_name%22%3A%22Ani%27s%20Tracker%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F5A800%22%2C%22theme_color%22%3A%22%23F5A800%22%2C%22orientation%22%3A%22portrait%22%7D">
+
+<title>FinTrack · v0.4</title>
+<style>
+  :root {
+    /* ── Tiger palette ── */
+    --tiger1: #E7BB85;
+    --tiger2: #DB9C48;
+    --tiger3: #B36F09;
+    --tiger4: #9A5303;
+    --tiger5: #733709;
+    --tiger6: #321513;
+
+```
+/* ── 3 core colours ── */
+--gold:     #DB9C48;
+--gold-dim: #B36F09;
+--gold-bg:  rgba(219,156,72,0.12);
+--gold-bg2: rgba(219,156,72,0.22);
+--green:    #4a9e3f;
+--green-bg: rgba(74,158,63,0.13);
+--red:      #d95f3b;
+--red-bg:   rgba(217,95,59,0.13);
+--amber:     var(--gold);     --amber-bg:  var(--gold-bg);
+--blue:      var(--green);    --blue-bg:   var(--green-bg);
+--purple:    var(--gold-dim); --purple-bg: var(--gold-bg);
+
+/* ── Neutrals — dark (night default) ── */
+--bg:       #000000;
+--surface:  #111111;
+--surface2: #1c1c1c;
+--surface3: #252525;
+--border:   rgba(219,156,72,0.14);
+--border2:  rgba(219,156,72,0.30);
+--text:     #f5e6cc;
+--text2:    #c4a878;
+--text3:    #7a6040;
+--radius:    14px;
+--radius-sm: 9px;
+--shadow:    0 2px 16px rgba(100,50,0,0.25);
+--shadow-md: 0 8px 32px rgba(100,50,0,0.35);
+--glow:      0 0 28px rgba(219,156,72,0.18);
+```
+
+}
+
+/* ── Light mode 6am–8pm ── */
+body.light-mode {
+–gold:     #B36F09;
+–gold-dim: #9A5303;
+–gold-bg:  rgba(179,111,9,0.08);
+–gold-bg2: rgba(179,111,9,0.15);
+–green:    #4a7a34;
+–green-bg: rgba(74,122,52,0.1);
+–red:      #b84020;
+–red-bg:   rgba(184,64,32,0.1);
+–bg:       #fdf4e3;
+–surface:  #fffaf2;
+–surface2: #f5e8cc;
+–surface3: #ecdcc0;
+–border:   rgba(179,111,9,0.15);
+–border2:  rgba(179,111,9,0.32);
+–text:     #2c1a08;
+–text2:    #7a4e1a;
+–text3:    #b38040;
+–shadow:    0 2px 12px rgba(100,60,10,0.09);
+–shadow-md: 0 4px 24px rgba(100,60,10,0.14);
+–glow:      0 0 16px rgba(179,111,9,0.12);
+}
+
+body { transition: background-color 0.4s ease, color 0.4s ease; }
+
+- { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+font-family: -apple-system, BlinkMacSystemFont, ‘SF Pro Text’, ‘Helvetica Neue’, sans-serif;
+-webkit-font-smoothing: antialiased;
+background: var(–bg);
+color: var(–text);
+min-height: 100vh;
+min-height: -webkit-fill-available;
+max-width: 430px;
+margin: 0 auto;
+padding-bottom: calc(80px + env(safe-area-inset-bottom));
+padding-top: env(safe-area-inset-top);
+}
+
+.nav { padding-bottom: env(safe-area-inset-bottom); }
+
+.header {
+background: var(–surface);
+padding: 18px 20px 14px;
+border-bottom: 1px solid var(–border);
+position: sticky; top: 0; z-index: 100;
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+}
+.header-top { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-family: -apple-system, BlinkMacSystemFont, ‘SF Pro Display’, ‘Helvetica Neue’, sans-serif; font-size: 26px; font-weight: 800; color: var(–text); letter-spacing: -0.8px; }
+.logo span { color: var(–gold); }
+.date-badge { font-size: 12px; color: var(–text3); font-weight: 500; }
+.net-worth-pill { display:none; }
+.nw-label,.nw-value,.nw-change { display:none; }
+
+.nav {
+position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+width: 100%; max-width: 430px;
+background: var(–surface);
+border-top: 1px solid var(–border);
+display: flex; z-index: 100;
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+}
+.nav-item { flex:1; display:flex; flex-direction:column; align-items:center; padding:8px 2px 12px; cursor:pointer; gap:4px; transition:all 0.2s; }
+.nav-item.active .nav-icon { color: var(–gold); stroke: var(–gold); }
+.nav-item.active .nav-label { color: var(–gold); font-weight: 700; }
+.nav-icon { width:22px; height:22px; color:var(–text3); stroke:var(–text3); transition:color 0.2s, stroke 0.2s; }
+.nav-label { font-size:10px; color:var(–text3); font-weight:500; letter-spacing:0.2px; }
+
+.page { display:none; padding:16px 18px; }
+.page.active { display:block; animation:fadeUp 0.22s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+
+.section-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; margin-top:26px; }
+.section-title { font-size:11px; font-weight:700; color:var(–text3); text-transform:uppercase; letter-spacing:1.4px; }
+.section-action { font-size:13px; color:var(–gold); font-weight:600; cursor:pointer; }
+
+.card { background:var(–surface); border-radius:var(–radius); padding:18px; box-shadow:var(–shadow); margin-bottom:12px; border:1px solid var(–border); }
+.card-row { display:flex; justify-content:space-between; align-items:center; }
+.card-label { font-size:14px; color:var(–text2); font-weight:500; }
+.card-value { font-size:18px; font-weight:700; }
+
+.tag { display:inline-block; font-size:11px; font-weight:700; padding:3px 9px; border-radius:6px; letter-spacing:0.2px; }
+.tag-green  { background:var(–green-bg);  color:var(–green);  }
+.tag-red    { background:var(–red-bg);    color:var(–red);    }
+.tag-amber  { background:var(–amber-bg);  color:var(–amber);  }
+.tag-blue   { background:var(–blue-bg);   color:var(–blue);   }
+.tag-purple { background:var(–purple-bg); color:var(–purple); }
+
+.stock-row { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid var(–border); }
+.stock-row:last-child { border-bottom:none; }
+.stock-name { font-size:15px; font-weight:700; }
+.stock-qty  { font-size:12px; color:var(–text3); margin-top:4px; font-weight:500; }
+.stock-right { text-align:right; }
+.stock-value { font-size:15px; font-weight:700; }
+.up   { color:var(–green); font-weight:700; }
+.down { color:var(–red);   font-weight:700; }
+
+.budget-bar-wrap   { margin-top:0; }
+.budget-bar-labels { display:flex; justify-content:space-between; font-size:12px; font-weight:500; color:var(–text3); margin-bottom:6px; }
+.budget-bar-track  { background:var(–surface3); border-radius:99px; height:5px; overflow:hidden; }
+.budget-bar-fill   { height:100%; border-radius:99px; transition:width 0.6s ease; }
+
+.bank-card { background:var(–surface); border-radius:var(–radius); padding:16px 18px; box-shadow:var(–shadow); margin-bottom:10px; display:flex; align-items:center; gap:14px; border:1px solid var(–border); }
+.bank-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; background:var(–surface2); border:1px solid var(–border); }
+.bank-info { flex:1; }
+.bank-name    { font-size:15px; font-weight:700; }
+.bank-acct    { font-size:12px; color:var(–text3); font-weight:500; margin-top:2px; }
+.bank-balance { font-size:18px; font-weight:800; }
+
+.block-card { background:var(–surface); border-radius:var(–radius); padding:14px 18px; box-shadow:var(–shadow); margin-bottom:10px; display:flex; align-items:center; gap:13px; border:1px solid var(–border); }
+.block-dot    { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+.block-info   { flex:1; }
+.block-name   { font-size:15px; font-weight:600; }
+.block-note   { font-size:12px; color:var(–text3); margin-top:2px; font-weight:500; }
+.block-amount { font-size:16px; font-weight:800; }
+
+.delete-btn { width:28px; height:28px; border-radius:50%; background:rgba(224,82,82,0.12); color:var(–red); border:none; font-size:13px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background 0.15s; }
+.delete-btn:active { background:var(–red); color:#fff; }
+
+.daily-bar-wrap   { margin-top:14px; padding-top:12px; border-top:1px solid var(–border); }
+.daily-bar-row    { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+.daily-bar-label  { font-size:12px; color:var(–text3); font-weight:600; }
+.daily-bar-value  { font-size:17px; font-weight:800; }
+.daily-bar-limits { display:flex; justify-content:space-between; font-size:11px; color:var(–text3); margin-top:4px; font-weight:500; }
+
+.fab { position:fixed; bottom:calc(92px + env(safe-area-inset-bottom)); right:20px; width:52px; height:52px; background:linear-gradient(135deg,var(–gold) 0%,var(–gold-dim) 100%); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; color:#0f0e0c; font-weight:800; box-shadow:0 4px 20px rgba(245,168,0,0.4),var(–glow); cursor:pointer; z-index:99; transition:transform 0.2s,background 0.2s; }
+.fab:active { transform:scale(0.92); }
+#fab-menu { transition: opacity 0.22s, transform 0.22s; }
+
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:200; align-items:flex-end; justify-content:center; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+.modal-overlay.open { display:flex; }
+.modal { background:var(–surface); border-radius:20px 20px 0 0; padding:22px; width:100%; max-width:430px; max-height:88vh; overflow-y:auto; animation:slideUp 0.25s cubic-bezier(0.16,1,0.3,1); border:1px solid var(–border); border-bottom:none; }
+@keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+.modal-handle { width:36px; height:4px; background:var(–surface3); border-radius:99px; margin:0 auto 20px; }
+.modal-title { font-family:-apple-system,BlinkMacSystemFont,‘SF Pro Display’,‘Helvetica Neue’,sans-serif; font-size:24px; font-weight:800; margin-bottom:20px; color:var(–text); letter-spacing:-0.5px; }
+.modal-info-box { background:var(–surface2); border-radius:var(–radius-sm); padding:13px 15px; margin-bottom:16px; border:1px solid var(–border); }
+.modal-info-label { font-size:11px; color:var(–text3); margin-bottom:4px; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; }
+.modal-info-val { font-size:22px; font-weight:800; }
+
+.form-group { margin-bottom:16px; }
+.form-label { font-size:11px; font-weight:700; color:var(–text3); margin-bottom:7px; display:block; text-transform:uppercase; letter-spacing:0.8px; }
+.form-input { width:100%; padding:13px 15px; border:1px solid var(–border); border-radius:var(–radius-sm); font-size:16px; font-weight:500; background:var(–surface2); color:var(–text); outline:none; transition:border-color 0.15s,box-shadow 0.15s; -webkit-appearance:none; }
+.form-input:focus { border-color:var(–gold); box-shadow:0 0 0 3px var(–gold-bg); }
+.form-select { width:100%; padding:13px 15px; border:1px solid var(–border); border-radius:var(–radius-sm); font-size:16px; font-weight:500; background:var(–surface2); color:var(–text); outline:none; -webkit-appearance:none; appearance:none; }
+
+.btn-primary { width:100%; padding:15px; background:linear-gradient(135deg,var(–gold) 0%,var(–gold-dim) 100%); color:#1a0a00; border:none; border-radius:var(–radius-sm); font-size:16px; font-weight:800; cursor:pointer; margin-top:10px; letter-spacing:0.2px; transition:opacity 0.15s; box-shadow:0 2px 12px var(–gold-bg2); }
+.btn-primary:active { opacity:0.85; }
+.btn-ghost { width:100%; padding:14px; background:transparent; color:var(–text2); border:1px solid var(–border); border-radius:var(–radius-sm); font-size:15px; font-weight:600; cursor:pointer; margin-top:8px; }
+
+.spinner { display:inline-block; width:13px; height:13px; border:2px solid var(–surface3); border-top-color:var(–gold); border-radius:50%; animation:spin 0.7s linear infinite; }
+@keyframes spin { to{transform:rotate(360deg)} }
+.refresh-btn { font-size:12px; color:var(–gold); font-weight:600; cursor:pointer; display:flex; align-items:center; gap:4px; }
+.live-dot { width:7px; height:7px; background:var(–green); border-radius:50%; display:inline-block; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+.chip-row { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; }
+.chip { padding:6px 14px; border-radius:99px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid var(–border); background:var(–surface); color:var(–text2); transition:all 0.15s; }
+.chip.active { background:var(–gold-bg2); color:var(–gold); border-color:var(–gold); font-weight:700; }
+
+.divider { height:1px; background:var(–border); margin:12px 0; }
+
+.toast { position:fixed; top:82px; left:50%; transform:translateX(-50%) translateY(-8px); background:var(–surface2); color:var(–text); padding:11px 20px; border-radius:99px; font-size:13px; font-weight:600; z-index:300; opacity:0; transition:all 0.25s; pointer-events:none; border:1px solid var(–border2); box-shadow:var(–shadow-md); white-space:nowrap; }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+.fx-card { background:var(–surface); border-radius:var(–radius); box-shadow:var(–shadow); margin-bottom:10px; overflow:hidden; border:1px solid var(–border); }
+.fx-card-header { padding:15px 18px 11px; display:flex; align-items:center; gap:13px; }
+.fx-icon-wrap { font-size:20px; }
+.fx-meta { flex:1; }
+.fx-name { font-size:16px; font-weight:700; }
+.fx-due  { font-size:12px; color:var(–text3); margin-top:3px; font-weight:500; }
+.fx-card-body { padding:0 18px 15px; }
+.fx-stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:12px; }
+.fx-stat { background:var(–surface2); border-radius:9px; padding:10px 8px 8px; text-align:center; border:1px solid var(–border); }
+.fx-stat-val   { font-size:14px; font-weight:800; }
+.fx-stat-label { font-size:11px; color:var(–text3); margin-top:3px; font-weight:500; }
+.fx-btn-row { display:flex; gap:8px; }
+.btn-action { flex:1; padding:11px 6px; border-radius:9px; font-size:13px; font-weight:700; cursor:pointer; border:none; transition:opacity 0.15s; }
+.btn-action:active { opacity:0.7; }
+.btn-spend   { background:rgba(224,152,64,0.15); color:var(–amber); }
+.btn-paybill { background:var(–green-bg); color:var(–green); }
+.btn-markpaid{ background:var(–blue-bg);  color:var(–blue);  }
+.fx-progress-wrap   { margin-bottom:12px; }
+.fx-progress-labels { display:flex; justify-content:space-between; font-size:12px; font-weight:500; color:var(–text3); margin-bottom:6px; }
+.fx-progress-bar    { background:var(–surface3); border-radius:99px; height:6px; overflow:hidden; }
+.fx-progress-fill   { height:100%; border-radius:99px; transition:width 0.5s; }
+.paid-badge { display:inline-flex; align-items:center; gap:4px; background:var(–green-bg); color:var(–green); font-size:11px; font-weight:700; padding:4px 11px; border-radius:99px; letter-spacing:0.2px; }
+
+.pmnt-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:4px; }
+.pmnt-stat-card { background:var(–surface); border-radius:var(–radius); padding:15px 16px; box-shadow:var(–shadow); border:1px solid var(–border); }
+.pmnt-stat-label { font-size:11px; font-weight:600; color:var(–text3); margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px; }
+.pmnt-stat-val { font-size:20px; font-weight:800; }
+.phist-row { background:var(–surface); border-radius:var(–radius); padding:14px 18px; box-shadow:var(–shadow); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; border:1px solid var(–border); }
+.phist-name   { font-size:15px; font-weight:600; }
+.phist-meta   { font-size:12px; color:var(–text3); margin-top:3px; font-weight:500; }
+.phist-amount { font-size:16px; font-weight:800; color:var(–red); }
+
+.hdfc-balance-card { background:var(–surface2); border-radius:var(–radius); padding:18px; margin-bottom:10px; border:1px solid var(–border2); }
+.ring-amount { font-family:-apple-system,BlinkMacSystemFont,‘SF Pro Display’,‘Helvetica Neue’,sans-serif; font-size:22px; font-weight:800; }
+.ring-label  { font-size:12px; color:var(–text3); font-weight:500; }
+
+.action-bar { position:fixed; bottom:calc(76px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%) translateY(16px); z-index:98; display:flex; gap:10px; opacity:0; pointer-events:none; transition:opacity 0.22s ease,transform 0.22s cubic-bezier(0.16,1,0.3,1); max-width:430px; width:calc(100% - 32px); }
+.action-bar.open { opacity:1; pointer-events:all; transform:translateX(-50%) translateY(0); }
+.action-btn { flex:1; display:flex; align-items:center; justify-content:center; gap:7px; padding:13px 16px; border-radius:14px; border:none; cursor:pointer; font-size:14px; font-weight:600; transition:transform 0.15s,opacity 0.15s; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); font-family:-apple-system,BlinkMacSystemFont,‘SF Pro Text’,‘Helvetica Neue’,sans-serif; }
+.action-btn:active { transform:scale(0.96); opacity:0.85; }
+.action-btn-income  { background:var(–green-bg); color:var(–green); border:1px solid var(–green); }
+.action-btn-expense { background:var(–red-bg);   color:var(–red);   border:1px solid var(–red);   }
+.fab-new { position:fixed; bottom:calc(88px + env(safe-area-inset-bottom)); right:20px; width:50px; height:50px; background:linear-gradient(135deg,var(–tiger2) 0%,var(–tiger4) 100%); border-radius:16px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(154,83,3,0.45); cursor:pointer; z-index:99; transition:transform 0.25s cubic-bezier(0.16,1,0.3,1),border-radius 0.25s,box-shadow 0.25s; border:none; }
+.fab-new.open { transform:rotate(45deg); border-radius:50%; box-shadow:0 4px 24px rgba(154,83,3,0.25); }
+.fab-new:active { transform:scale(0.93); }
+.fab-backdrop { position:fixed; inset:0; z-index:97; display:none; }
+.fab-backdrop.open { display:block; }
+</style>
+
+</head>
+<body>
+
+<!-- Header -->
+
+<div class="header">
+  <div class="header-top">
+    <div style="display:flex;align-items:baseline;gap:6px">
+      <div class="logo">Fin<span>Track</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+      <div style="display:flex;align-items:center;gap:6px">
+        <span id="mode-indicator" style="font-size:13px;cursor:pointer" onclick="document.body.classList.toggle('light-mode');document.getElementById('mode-indicator').textContent=document.body.classList.contains('light-mode')?'☀':'🌙'" title="Toggle mode">🌙</span>
+        <div class="date-badge" id="todayDate"></div>
+      </div>
+      <div id="sync-status" style="font-size:10px;font-weight:500;color:var(--text3)">⟳ Syncing…</div>
+    </div>
+  </div>
+</div>
+
+<!-- Pages -->
+
+<!-- Dashboard -->
+
+<div class="page active" id="page-home">
+  <!-- Monthly Budget Ring -->
+  <div class="section-header" style="margin-top:12px">
+    <span class="section-title" id="month-budget-title">Budget</span>
+    <span></span>
+  </div>
+  <div class="card">
+    <div style="text-align:center;padding:16px 0 12px">
+      <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;font-weight:700;margin-bottom:6px">Available Budget</div>
+      <div style="font-size:40px;font-weight:800;letter-spacing:-1px;transition:color 0.3s" id="budgetLeft">₹0</div>
+      <div style="font-size:13px;color:var(--text3);margin-top:6px" id="daily-indicator"></div>
+    </div>
+    <div id="budget-breakdown" style="margin-top:4px;border-top:1px solid var(--border);padding-top:8px"></div>
+  </div>
+
+  <!-- Today's P&L -->
+
+  <div class="section-header">
+    <span class="section-title">Today's P&L</span>
+    <span style="display:flex;align-items:center;gap:5px">
+      <span class="live-dot"></span>
+      <span style="font-size:11px;color:var(--green);font-weight:600">LIVE</span>
+    </span>
+  </div>
+  <div class="card" id="todays-pnl">
+    <div style="color:var(--text3);font-size:13px;text-align:center;padding:8px">Refresh portfolio to see today's P&L</div>
+  </div>
+
+  <!-- Blocked Funds -->
+
+  <div class="section-header">
+    <span class="section-title">Blocked Funds</span>
+    <span class="section-action" onclick="openModal('block-modal')">+ Add</span>
+  </div>
+  <div id="blocked-list"></div>
+
+  <!-- Fixed Expenses -->
+
+  <div class="section-header">
+    <span class="section-title">Fixed Expenses</span>
+    <span class="section-action" onclick="openModal('fixed-modal')">+ Add</span>
+  </div>
+  <div id="fixed-list"></div>
+
+  <!-- Income This Month -->
+
+  <div class="section-header">
+    <span class="section-title">Income This Month</span>
+    <span class="section-action" onclick="openIncomeModal()">+ Add</span>
+  </div>
+  <div id="income-list-home"></div>
+</div>
+
+<!-- Overview -->
+
+<div class="page" id="page-overview">
+  <div class="section-header" style="margin-top:8px">
+    <span class="section-title">Net Worth</span>
+    <span style="display:flex;align-items:center;gap:5px">
+      <span class="live-dot"></span>
+      <span style="font-size:11px;color:var(--green);font-weight:500">LIVE</span>
+    </span>
+  </div>
+  <div class="card" id="overview-networth"></div>
+
+  <div class="section-header">
+    <span class="section-title">6-Month Performance</span>
+    <span id="perf-refresh" style="font-size:11px;color:var(--gold);cursor:pointer" onclick="fetchPerformanceComparison()">↻ Refresh</span>
+  </div>
+  <div class="card" id="overview-performance">
+    <div style="color:var(--text3);font-size:13px;text-align:center;padding:16px">Loading Sensex data…</div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-title">Operational Budget</span>
+    <span></span>
+  </div>
+  <div class="card" id="overview-budget"></div>
+
+  <div class="section-header">
+    <span class="section-title">Bank Balances</span>
+    <span></span>
+  </div>
+  <div class="card" id="overview-banks"></div>
+</div>
+
+<!-- Portfolio -->
+
+<div class="page" id="page-portfolio">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;margin-bottom:12px">
+    <div class="chip-row" style="margin:0;flex:1;overflow-x:auto;flex-wrap:nowrap" id="portfolio-chips">
+      <div class="chip active" onclick="filterPortfolio('all',this)">All</div>
+      <div class="chip" onclick="filterPortfolio('stock',this)">Stocks</div>
+      <div class="chip" onclick="filterPortfolio('mf',this)">MF</div>
+      <div class="chip" onclick="filterPortfolio('fd',this)">FD</div>
+      <div class="chip" onclick="filterPortfolio('rd',this)">RD</div>
+      <div class="chip" onclick="filterPortfolio('gold',this)">Gold</div>
+      <div class="chip" onclick="filterPortfolio('bond',this)">Bonds</div>
+      <div class="chip" onclick="filterPortfolio('other',this)">Other</div>
+    </div>
+    <button onclick="openModal('holding-modal')" style="flex-shrink:0;margin-left:10px;padding:7px 14px;background:var(--green);color:white;border:none;border-radius:99px;font-size:13px;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;cursor:pointer;white-space:nowrap">+ Add</button>
+  </div>
+
+  <div class="section-header" style="margin-top:0">
+    <span class="section-title">Summary</span>
+    <span></span>
+  </div>
+  <div class="card" id="portfolio-summary"></div>
+
+  <div class="section-header">
+    <span class="section-title">Holdings</span>
+    <span class="refresh-btn" onclick="refreshPrices()">
+      <span id="refreshSpinner"></span>Refresh
+    </span>
+  </div>
+  <div class="card" id="portfolio-list" style="padding:4px 16px"></div>
+</div>
+
+<!-- Banks -->
+
+<div class="page" id="page-banks">
+  <div class="section-header" style="margin-top:8px">
+    <span class="section-title">Bank Accounts</span>
+    <span class="section-action" onclick="openModal('bank-modal')">+ Add</span>
+  </div>
+  <div id="bank-list"></div>
+
+  <div class="section-header">
+    <span class="section-title">Total Liquid</span>
+    <span></span>
+  </div>
+  <div class="card">
+    <div class="card-row">
+      <div class="card-label">Across all accounts</div>
+      <div class="card-value" id="totalLiquid">₹0</div>
+    </div>
+    <div class="card-row" style="margin-top:10px">
+      <div class="card-label">After blocked funds</div>
+      <div class="card-value" id="availableLiquid" style="color:var(--green)">₹0</div>
+    </div>
+  </div>
+
+  <!-- Export / Import -->
+
+  <div class="section-header" style="margin-top:20px">
+    <span class="sec-title" style="font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:0.6px">Data Backup</span>
+    <span></span>
+  </div>
+  <div class="card">
+    <div style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.5">
+      Export saves all your data as a JSON file. Import restores it — use this to transfer data between versions.
+    </div>
+    <button onclick="exportData()" style="width:100%;padding:13px;background:var(--green-bg);color:var(--green);border:1.5px solid var(--green);border-radius:var(--radius-sm);font-size:14px;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;cursor:pointer;margin-bottom:10px">
+      📤 Export Data
+    </button>
+    <label style="width:100%;display:block">
+      <div style="width:100%;padding:13px;background:var(--blue-bg);color:var(--blue);border:1.5px solid var(--blue);border-radius:var(--radius-sm);font-size:14px;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;cursor:pointer;text-align:center">
+        📥 Import Data
+      </div>
+      <input type="file" accept=".json" onchange="importData(event)" style="display:none">
+    </label>
+    <div id="import-status" style="font-size:12px;color:var(--text3);text-align:center;margin-top:8px;min-height:16px"></div>
+  </div>
+</div>
+
+<!-- Payments -->
+
+<div class="page" id="page-payments">
+  <div id="pmnt-summary-grid" style="margin-top:8px"></div>
+  <div class="section-header" style="margin-top:14px">
+    <span class="section-title">Fixed &amp; Cards</span>
+    <span class="section-action" onclick="openModal('fixed-modal')">+ Add</span>
+  </div>
+  <div id="fixed-list-payments"></div>
+  <div class="section-header">
+    <span class="section-title">Payment History</span><span></span>
+  </div>
+  <div id="payment-history-list"></div>
+</div>
+
+<!-- Expenses -->
+
+<div class="page" id="page-expenses">
+  <!-- Monthly Expense Breakdown -->
+  <div class="section-header" style="margin-top:8px">
+    <span class="section-title">Monthly Breakdown</span>
+    <span id="exp-month-label" style="font-size:12px;color:var(--text3);font-weight:600"></span>
+  </div>
+  <div class="card" id="expense-pie-card"></div>
+
+  <!-- Filter chips -->
+
+  <div class="chip-row" style="margin-top:4px" id="exp-chips">
+    <div class="chip active" onclick="filterExpenses('all',this)">All</div>
+    <div class="chip" onclick="filterExpenses('Food',this)">Food</div>
+    <div class="chip" onclick="filterExpenses('Transport',this)">Transport</div>
+    <div class="chip" onclick="filterExpenses('Shopping',this)">Shopping</div>
+    <div class="chip" onclick="filterExpenses('Health',this)">Health</div>
+    <div class="chip" onclick="filterExpenses('Other',this)">Other</div>
+  </div>
+  <div id="expense-list"></div>
+
+  <!-- Past months — collapsed by default -->
+
+  <div class="section-header" id="past-months-header" style="cursor:pointer" onclick="togglePastMonths()">
+    <span class="section-title">Past Months</span>
+    <span id="past-months-toggle" style="font-size:13px;color:var(--gold);font-weight:600">Show ▾</span>
+  </div>
+  <div id="past-months-list" style="display:none"></div>
+</div>
+
+<!-- Footnote -->
+
+<div style="text-align:center;padding:20px 16px 8px;font-size:11px;color:var(--text3);letter-spacing:0.3px">
+  Belongs to Aniruddha Vishwekar
+</div>
+
+<!-- Bottom Nav -->
+
+<nav class="nav">
+  <div class="nav-item active" onclick="showPage('home')">
+    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+    <div class="nav-label">Home</div>
+  </div>
+  <div class="nav-item" onclick="showPage('overview')">
+    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    <div class="nav-label">Overview</div>
+  </div>
+  <div class="nav-item" onclick="showPage('portfolio')">
+    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+    <div class="nav-label">Portfolio</div>
+  </div>
+  <div class="nav-item" onclick="showPage('banks')">
+    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+    <div class="nav-label">Banks</div>
+  </div>
+
+  <div class="nav-item" onclick="showPage('expenses')">
+    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+    <div class="nav-label">Expenses</div>
+  </div>
+</nav>
+
+<!-- Modern action bar -->
+
+<style>
+  .action-bar {
+    position: fixed;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    z-index: 98;
+    display: flex;
+    gap: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16,1,0.3,1);
+    max-width: 430px;
+    width: calc(100% - 32px);
+  }
+  .action-bar.open {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateX(-50%) translateY(0);
+  }
+  .action-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    transition: transform 0.15s, opacity 0.15s;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .action-btn:active { transform: scale(0.96); opacity: 0.85; }
+  .action-btn-income {
+    background: var(--green-bg);
+    color: var(--green);
+    border: 1px solid var(--green);
+  }
+  .action-btn-expense {
+    background: rgba(154,83,3,0.12);
+    color: var(--tiger4);
+    border: 1px solid var(--tiger4);
+  }
+  body.light-mode .action-btn-expense {
+    color: var(--tiger5);
+    border-color: var(--tiger5);
+  }
+  .fab-new {
+    position: fixed;
+    bottom: calc(88px + env(safe-area-inset-bottom));
+    right: 20px;
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, var(--tiger2) 0%, var(--tiger4) 100%);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(154,83,3,0.45);
+    cursor: pointer;
+    z-index: 99;
+    transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), border-radius 0.25s, box-shadow 0.25s;
+    border: none;
+  }
+  .fab-new.open {
+    transform: rotate(45deg);
+    border-radius: 50%;
+    box-shadow: 0 4px 24px rgba(154,83,3,0.25);
+  }
+  .fab-new:active { transform: scale(0.93); }
+  /* Backdrop when open */
+  .fab-backdrop {
+    position: fixed; inset: 0;
+    z-index: 97;
+    display: none;
+  }
+  .fab-backdrop.open { display: block; }
+</style>
+
+<div class="fab-backdrop" id="fab-backdrop" onclick="toggleFabMenu()"></div>
+
+<div class="action-bar" id="fab-menu">
+  <button class="action-btn action-btn-income" onclick="fabAction('income')">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Income
+  </button>
+  <button class="action-btn action-btn-expense" onclick="fabAction('expense')">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Expense
+  </button>
+</div>
+
+<button class="fab-new" id="fab-btn" onclick="toggleFabMenu()">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--surface)" stroke-width="2.5" stroke-linecap="round">
+    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+  </svg>
+</button>
+
+<!-- MODALS -->
+
+<!-- Add Expense -->
+
+<div class="modal-overlay" id="expense-modal" onclick="closeModal('expense-modal',event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Add Expense</div>
+    <div class="form-group">
+      <label class="form-label">Amount (₹)</label>
+      <input class="form-input" type="number" id="exp-amount" placeholder="0">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <input class="form-input" type="text" id="exp-desc" placeholder="What did you spend on?">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <select class="form-select" id="exp-cat">
+        <option>Food</option>
+        <option>Transport</option>
+        <option>Shopping</option>
+        <option>Health</option>
+        <option>Entertainment</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Paid Via</label>
+      <select class="form-select" id="exp-via" onchange="toggleExpVia()">
+        <option value="cash">💵 Cash</option>
+        <option value="upi">📲 UPI (deducts from account)</option>
+        <option value="bank">🏦 Bank Transfer (deducts from account)</option>
+        <option value="cc">💳 Credit Card (adds to card spend)</option>
+        <option value="fixed">📋 Against Fixed Expense (marks as paid)</option>
+      </select>
+    </div>
+    <div id="exp-bank-group" style="display:none" class="form-group">
+      <label class="form-label">Which Account</label>
+      <select class="form-select" id="exp-bank-sel"></select>
+    </div>
+    <div id="exp-cc-group" style="display:none" class="form-group">
+      <label class="form-label">Which Card</label>
+      <select class="form-select" id="exp-cc-sel"></select>
+    </div>
+    <div id="exp-fixed-group" style="display:none" class="form-group">
+      <label class="form-label">Which Fixed Expense</label>
+      <select class="form-select" id="exp-fixed-sel"></select>
+    </div>
+    <button class="btn-primary" onclick="addExpense()">Add Expense</button>
+    <button class="btn-ghost" onclick="closeModal('expense-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- Add Holding -->
+
+<div class="modal-overlay" id="holding-modal" onclick="closeModal('holding-modal',event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Add Investment</div>
+
+```
+<!-- Type pills row 1 -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+  <div id="h-pill-stock" onclick="switchHoldingType('stock')"
+    style="text-align:center;padding:10px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;background:var(--green);color:white;transition:all 0.15s">
+    📈 Stock
+  </div>
+  <div id="h-pill-mf" onclick="switchHoldingType('mf')"
+    style="text-align:center;padding:10px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;background:var(--surface2);color:var(--text2);transition:all 0.15s">
+    🏦 Mutual Fund
+  </div>
+</div>
+<!-- Type pills row 2 -->
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:20px">
+  <div id="h-pill-fd" onclick="switchHoldingType('fd')"
+    style="text-align:center;padding:10px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:600;background:var(--surface2);color:var(--text2);transition:all 0.15s">
+    🏛️ FD
+  </div>
+  <div id="h-pill-rd" onclick="switchHoldingType('rd')"
+    style="text-align:center;padding:10px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:600;background:var(--surface2);color:var(--text2);transition:all 0.15s">
+    📅 RD
+  </div>
+  <div id="h-pill-gold" onclick="switchHoldingType('gold')"
+    style="text-align:center;padding:10px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:600;background:var(--surface2);color:var(--text2);transition:all 0.15s">
+    🪙 Gold
+  </div>
+</div>
+<!-- Type pills row 3 -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;margin-top:-12px">
+  <div id="h-pill-bond" onclick="switchHoldingType('bond')"
+    style="text-align:center;padding:10px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:600;background:var(--surface2);color:var(--text2);transition:all 0.15s">
+    📜 Bond / Debenture
+  </div>
+  <div id="h-pill-other" onclick="switchHoldingType('other')"
+    style="text-align:center;padding:10px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:600;background:var(--surface2);color:var(--text2);transition:all 0.15s">
+    📦 Other
+  </div>
+</div>
+
+<!-- STOCK FIELDS -->
+<div id="h-stock-fields">
+  <div class="form-group">
+    <label class="form-label">NSE Ticker Symbol</label>
+    <input class="form-input" type="text" id="h-ticker" placeholder="e.g. RELIANCE, TCS, HDFCBANK"
+      oninput="this.value=this.value.toUpperCase()">
+    <div style="font-size:11px;color:var(--text3);margin-top:4px">Exact NSE symbol — used to fetch live price</div>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Company Name</label>
+    <input class="form-input" type="text" id="h-company" placeholder="e.g. Reliance Industries Ltd">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Exchange</label>
+    <select class="form-select" id="h-exchange">
+      <option value="NSE">NSE</option><option value="BSE">BSE</option><option value="NSE+BSE">NSE + BSE</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Sector</label>
+    <select class="form-select" id="h-sector">
+      <option>Energy</option><option>IT / Technology</option><option>Banking & Finance</option>
+      <option>FMCG</option><option>Pharma & Healthcare</option><option>Auto</option>
+      <option>Metals & Mining</option><option>Real Estate</option><option>Telecom</option>
+      <option>Infrastructure</option><option>Other</option>
+    </select>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="form-group"><label class="form-label">Qty / Shares</label>
+      <input class="form-input" type="number" id="h-qty-stock" placeholder="0"></div>
+    <div class="form-group"><label class="form-label">Avg Buy Price (₹)</label>
+      <input class="form-input" type="number" id="h-buy-stock" placeholder="0"></div>
+  </div>
+  <div class="form-group"><label class="form-label">Buy Date (optional)</label>
+    <input class="form-input" type="date" id="h-buydate-stock"></div>
+</div>
+
+<!-- MF FIELDS -->
+<div id="h-mf-fields" style="display:none">
+  <div class="form-group">
+    <label class="form-label">Fund Name</label>
+    <input class="form-input" type="text" id="h-mfname" placeholder="e.g. Parag Parikh Flexi Cap Fund"
+      oninput="debounceMFSearch(this.value)">
+    <!-- Search results dropdown -->
+    <div id="mf-search-results" style="display:none;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-sm);margin-top:4px;max-height:180px;overflow-y:auto;box-shadow:0 4px 16px rgba(0,0,0,0.1)"></div>
+    <div id="mf-search-status" style="font-size:11px;color:var(--text3);margin-top:4px"></div>
+  </div>
+  <div class="form-group">
+    <label class="form-label">AMC (Fund House)</label>
+    <select class="form-select" id="h-amc">
+      <option>PPFAS Mutual Fund</option><option>Mirae Asset</option><option>HDFC Mutual Fund</option>
+      <option>ICICI Prudential</option><option>SBI Mutual Fund</option><option>Axis Mutual Fund</option>
+      <option>Kotak Mutual Fund</option><option>Nippon India</option><option>DSP Mutual Fund</option>
+      <option>Tata Mutual Fund</option><option>UTI Mutual Fund</option><option>Other</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Category</label>
+    <select class="form-select" id="h-mfcat">
+      <option>Large Cap</option><option>Mid Cap</option><option>Small Cap</option>
+      <option>Flexi Cap</option><option>Multi Cap</option><option>ELSS (Tax Saver)</option>
+      <option>Index Fund</option><option>Debt</option><option>Hybrid</option>
+      <option>International</option><option>Sectoral / Thematic</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Scheme Code (AMFI)</label>
+    <div style="display:flex;gap:8px;align-items:center">
+      <input class="form-input" type="text" id="h-scheme" placeholder="Auto-filled from fund name" style="flex:1">
+      <span id="mf-code-status" style="font-size:18px;flex-shrink:0"></span>
+    </div>
+    <div style="font-size:11px;color:var(--text3);margin-top:4px">Auto-fetched when you type the fund name above</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="form-group"><label class="form-label">Units Held</label>
+      <input class="form-input" type="number" id="h-qty-mf" placeholder="0.00" step="0.001"></div>
+    <div class="form-group"><label class="form-label">Avg Buy NAV (₹)</label>
+      <input class="form-input" type="number" id="h-buy-mf" placeholder="0"></div>
+  </div>
+  <div class="form-group"><label class="form-label">SIP Amount / month (optional)</label>
+    <input class="form-input" type="number" id="h-sip" placeholder="0"></div>
+  <div class="form-group"><label class="form-label">Buy Date (optional)</label>
+    <input class="form-input" type="date" id="h-buydate-mf"></div>
+</div>
+
+<!-- FD FIELDS -->
+<div id="h-fd-fields" style="display:none">
+  <div class="form-group"><label class="form-label">Bank / Institution</label>
+    <input class="form-input" type="text" id="h-fd-bank" placeholder="e.g. HDFC Bank, SBI"></div>
+  <div class="form-group"><label class="form-label">Principal Amount (₹)</label>
+    <input class="form-input" type="number" id="h-fd-principal" placeholder="0" oninput="calcFDMaturity()"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="form-group"><label class="form-label">Interest Rate (%)</label>
+      <input class="form-input" type="number" id="h-fd-rate" placeholder="7.5" step="0.1" oninput="calcFDMaturity()"></div>
+    <div class="form-group"><label class="form-label">Tenure (months)</label>
+      <input class="form-input" type="number" id="h-fd-tenure" placeholder="12" oninput="calcFDMaturity()"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="form-group"><label class="form-label">Start Date</label>
+      <input class="form-input" type="date" id="h-fd-start" oninput="calcFDMaturity()"></div>
+    <div class="form-group"><label class="form-label">Maturity Date</label>
+      <input class="form-input" type="date" id="h-fd-maturity" readonly style="background:var(--surface2)"></div>
+  </div>
+  <div id="h-fd-preview" style="background:var(--green-bg);border-radius:10px;padding:12px;font-size:13px;color:var(--green);display:none;margin-bottom:4px">
+    Maturity Value: <b id="h-fd-matval">—</b>
+  </div>
+</div>
+
+<!-- RD FIELDS -->
+<div id="h-rd-fields" style="display:none">
+  <div class="form-group"><label class="form-label">Bank / Institution</label>
+    <input class="form-input" type="text" id="h-rd-bank" placeholder="e.g. Post Office, HDFC Bank"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="form-group"><label class="form-label">Monthly Instalment (₹)</label>
+      <input class="form-input" type="number" id="h-rd-instalment" placeholder="0" oninput="calcRDMaturity()"></div>
+    <div class="form-group"><label class="form-label">Tenure (months)</label>
+      <input class="form-input" type="number" id="h-rd-tenure" placeholder="12" oninput="calcRDMaturity()"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="form-group"><label class="form-label">Interest Rate (%)</label>
+      <input class="form-input" type="number" id="h-rd-rate" placeholder="6.5" step="0.1" oninput="calcRDMaturity()"></div>
+    <div class="form-group"><label class="form-label">Instalments Paid</label>
+      <input class="form-input" type="number" id="h-rd-paid" placeholder="0" oninput="calcRDMaturity()"></div>
+  </div>
+  <div class="form-group"><label class="form-label">Start Date</label>
+    <input class="form-input" type="date" id="h-rd-start"></div>
+  <div id="h-rd-preview" style="background:var(--blue-bg);border-radius:10px;padding:12px;font-size:13px;color:var(--blue);display:none;margin-bottom:4px">
+    Total Invested: <b id="h-rd-invested">—</b> · Maturity Value: <b id="h-rd-matval">—</b>
+  </div>
+</div>
+
+<!-- GOLD FIELDS -->
+<div id="h-gold-fields" style="display:none">
+  <div class="form-group">
+    <label class="form-label">Gold Type</label>
+    <select class="form-select" id="h-gold-type">
+      <option>Physical Gold</option><option>Digital Gold</option>
+      <option>Sovereign Gold Bond (SGB)</option><option>Gold ETF</option>
+    </select>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="form-group"><label class="form-label">Quantity (grams)</label>
+      <input class="form-input" type="number" id="h-gold-qty" placeholder="0.00" step="0.01"></div>
+    <div class="form-group"><label class="form-label">Buy Price / gram (₹)</label>
+      <input class="form-input" type="number" id="h-gold-buy" placeholder="0"></div>
+  </div>
+  <div class="form-group"><label class="form-label">Current Price / gram (₹)</label>
+    <input class="form-input" type="number" id="h-gold-current" placeholder="0">
+    <div style="font-size:11px;color:var(--text3);margin-top:4px">Update manually — check goodreturns.in for live rate</div>
+  </div>
+  <div class="form-group"><label class="form-label">Purchase Date (optional)</label>
+    <input class="form-input" type="date" id="h-gold-date"></div>
+</div>
+
+<!-- BOND FIELDS -->
+<div id="h-bond-fields" style="display:none">
+  <div class="form-group"><label class="form-label">Issuer Name</label>
+    <input class="form-input" type="text" id="h-bond-issuer" placeholder="e.g. REC, NHAI, Tata Capital"></div>
+  <div class="form-group">
+    <label class="form-label">Type</label>
+    <select class="form-select" id="h-bond-type">
+      <option>Government Bond</option><option>Corporate Bond</option>
+      <option>Debenture (NCD)</option><option>PSU Bond</option><option>Tax-free Bond</option>
+    </select>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="form-group"><label class="form-label">Face Value (₹)</label>
+      <input class="form-input" type="number" id="h-bond-face" placeholder="1000"></div>
+    <div class="form-group"><label class="form-label">Units / Quantity</label>
+      <input class="form-input" type="number" id="h-bond-qty" placeholder="0"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="form-group"><label class="form-label">Coupon Rate (%)</label>
+      <input class="form-input" type="number" id="h-bond-coupon" placeholder="8.5" step="0.1"></div>
+    <div class="form-group"><label class="form-label">Current Price (₹)</label>
+      <input class="form-input" type="number" id="h-bond-current" placeholder="0"></div>
+  </div>
+  <div class="form-group"><label class="form-label">Maturity Date</label>
+    <input class="form-input" type="date" id="h-bond-maturity"></div>
+</div>
+
+<!-- OTHER FIELDS -->
+<div id="h-other-fields" style="display:none">
+  <div class="form-group"><label class="form-label">Investment Name</label>
+    <input class="form-input" type="text" id="h-other-name" placeholder="e.g. PPF, NPS, Angel Investment"></div>
+  <div class="form-group"><label class="form-label">Category / Type</label>
+    <input class="form-input" type="text" id="h-other-cat" placeholder="e.g. Retirement, Startup, Commodity"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="form-group"><label class="form-label">Amount Invested (₹)</label>
+      <input class="form-input" type="number" id="h-other-invested" placeholder="0"></div>
+    <div class="form-group"><label class="form-label">Current Value (₹)</label>
+      <input class="form-input" type="number" id="h-other-current" placeholder="0"></div>
+  </div>
+  <div class="form-group"><label class="form-label">Notes (optional)</label>
+    <input class="form-input" type="text" id="h-other-note" placeholder="Any details"></div>
+  <div class="form-group"><label class="form-label">Date (optional)</label>
+    <input class="form-input" type="date" id="h-other-date"></div>
+</div>
+
+<input type="hidden" id="h-type" value="stock">
+<button class="btn-primary" onclick="addHolding()">Add Investment</button>
+<button class="btn-ghost" onclick="closeModal('holding-modal')">Cancel</button>
+```
+
+  </div>
+</div>
+
+<!-- Bank Modal -->
+
+<div class="modal-overlay" id="bank-modal" onclick="closeModal('bank-modal',event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Add Bank Account</div>
+    <div class="form-group">
+      <label class="form-label">Bank Name</label>
+      <select class="form-select" id="b-name">
+        <option>HDFC Bank</option>
+        <option>ICICI Bank</option>
+        <option>SBI</option>
+        <option>Axis Bank</option>
+        <option>Kotak Mahindra</option>
+        <option>Yes Bank</option>
+        <option>IndusInd Bank</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Account Type</label>
+      <select class="form-select" id="b-type">
+        <option>Savings</option>
+        <option>Current</option>
+        <option>Salary</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Last 4 digits</label>
+      <input class="form-input" type="number" id="b-digits" placeholder="XXXX">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Balance (₹)</label>
+      <input class="form-input" type="number" id="b-balance" placeholder="0">
+    </div>
+    <button class="btn-primary" onclick="addBank()">Add Account</button>
+    <button class="btn-ghost" onclick="closeModal('bank-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- Blocked Modal -->
+
+<div class="modal-overlay" id="block-modal" onclick="closeModal('block-modal',event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Block Funds</div>
+    <div class="form-group">
+      <label class="form-label">Purpose</label>
+      <input class="form-input" type="text" id="bl-name" placeholder="e.g. Emergency Fund, Vacation">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Amount (₹)</label>
+      <input class="form-input" type="number" id="bl-amount" placeholder="0">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Note (optional)</label>
+      <input class="form-input" type="text" id="bl-note" placeholder="Any note">
+    </div>
+    <button class="btn-primary" onclick="addBlock()">Block Funds</button>
+    <button class="btn-ghost" onclick="closeModal('block-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- Fixed Expense Modal -->
+
+<div class="modal-overlay" id="fixed-modal" onclick="closeModal('fixed-modal',event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Add Fixed Expense</div>
+    <div class="form-group">
+      <label class="form-label">Type</label>
+      <select class="form-select" id="fx-type">
+        <option value="fixed">Fixed (Maid, Rent, Subscription…)</option>
+        <option value="cc">Credit Card</option>
+        <option value="sip">SIP / Investment</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Name</label>
+      <input class="form-input" type="text" id="fx-name" placeholder="e.g. Maid, HDFC Credit Card">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Monthly Amount / Limit (₹)</label>
+      <input class="form-input" type="number" id="fx-amount" placeholder="0">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Due Date</label>
+      <input class="form-input" type="text" id="fx-due" placeholder="e.g. 5th of every month">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Icon</label>
+      <select class="form-select" id="fx-icon">
+        <option value="💳">💳 Credit Card</option>
+        <option value="🧹">🧹 Maid/Help</option>
+        <option value="📱">📱 Phone/Internet</option>
+        <option value="🏠">🏠 Rent/EMI</option>
+        <option value="🎬">🎬 Subscription</option>
+        <option value="💡">💡 Utilities</option>
+        <option value="🚗">🚗 Vehicle</option>
+        <option value="📈">📈 SIP / Investment</option>
+        <option value="📦">📦 Other</option>
+      </select>
+    </div>
+    <button class="btn-primary" onclick="addFixed()">Add Fixed Expense</button>
+    <button class="btn-ghost" onclick="closeModal('fixed-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- CC: Add Spend Modal -->
+
+<div class="modal-overlay" id="cc-spend-modal" onclick="closeModal('cc-spend-modal',event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="cc-spend-title">Add Card Spend</div>
+    <div style="font-size:13px;color:var(--text3);margin:-10px 0 14px">Records a purchase made on this card</div>
+    <div class="modal-info-box">
+      <div class="modal-info-label">Spent this month so far</div>
+      <div class="modal-info-val" id="cc-spend-current" style="color:var(--amber)">₹0</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Amount Spent (₹)</label>
+      <input class="form-input" type="number" id="cc-spend-amount" placeholder="0">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <input class="form-input" type="text" id="cc-spend-desc" placeholder="e.g. Amazon, Zomato…">
+    </div>
+    <button class="btn-primary" style="background:var(--amber)" onclick="submitCCSpend()">Add Spend</button>
+    <button class="btn-ghost" onclick="closeModal('cc-spend-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- CC: Pay Bill Modal -->
+
+<div class="modal-overlay" id="cc-pay-modal" onclick="closeModal('cc-pay-modal',event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="cc-pay-title">Pay Credit Card Bill</div>
+    <div style="font-size:13px;color:var(--text3);margin:-10px 0 14px">Deducted from your bank balance</div>
+    <div class="modal-info-box">
+      <div class="modal-info-label">Outstanding (spent − paid so far)</div>
+      <div class="modal-info-val" id="cc-pay-outstanding" style="color:var(--red)">₹0</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Payment Amount (₹)</label>
+      <input class="form-input" type="number" id="cc-pay-amount" placeholder="0">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Pay From Account</label>
+      <select class="form-select" id="cc-pay-bank"></select>
+    </div>
+    <button class="btn-primary" onclick="submitCCPay()">Record Payment</button>
+    <button class="btn-ghost" onclick="closeModal('cc-pay-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- Fixed: Mark Payment Modal -->
+
+<div class="modal-overlay" id="fx-pay-modal" onclick="closeModal('fx-pay-modal',event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="fx-pay-title">Mark Payment</div>
+    <div style="font-size:13px;color:var(--text3);margin:-10px 0 14px" id="fx-pay-sub">Deducted from earmarked amount &amp; logged as expense</div>
+    <div class="modal-info-box">
+      <div class="modal-info-label">Earmarked / Budgeted</div>
+      <div class="modal-info-val" id="fx-pay-earmarked">₹0</div>
+    </div>
+    <div class="modal-info-box">
+      <div class="modal-info-label">Still pending this month</div>
+      <div class="modal-info-val" id="fx-pay-pending" style="color:var(--amber)">₹0</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Amount Paid (₹)</label>
+      <input class="form-input" type="number" id="fx-pay-amount" placeholder="0">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Pay Via</label>
+      <select class="form-select" id="fx-pay-via" onchange="toggleFxPayVia()">
+        <option value="bank">🏦 Bank / UPI (deducts balance)</option>
+        <option value="cc">💳 Credit Card (adds to card spend)</option>
+      </select>
+    </div>
+    <div id="fx-pay-bank-group" class="form-group">
+      <label class="form-label">Which Account</label>
+      <select class="form-select" id="fx-pay-bank"></select>
+    </div>
+    <div id="fx-pay-cc-group" class="form-group" style="display:none">
+      <label class="form-label">Which Card</label>
+      <select class="form-select" id="fx-pay-cc"></select>
+    </div>
+    <button class="btn-primary" onclick="submitFxPay()">Record Payment</button>
+    <button class="btn-ghost" onclick="closeModal('fx-pay-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- Budget Modal -->
+
+<div class="modal-overlay" id="budget-modal" onclick="closeModal('budget-modal',event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Set Monthly Budget</div>
+    <div class="form-group">
+      <label class="form-label">Monthly Budget (₹)</label>
+      <input class="form-input" type="number" id="bgt-amount" placeholder="0">
+    </div>
+    <button class="btn-primary" onclick="setBudget()">Save Budget</button>
+    <button class="btn-ghost" onclick="closeModal('budget-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- Add Income Modal -->
+
+<div class="modal-overlay" id="income-modal" onclick="closeModal('income-modal',event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Add Income</div>
+    <div class="form-group">
+      <label class="form-label">Amount (₹)</label>
+      <input class="form-input" type="number" id="inc-amount" placeholder="0">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <input class="form-input" type="text" id="inc-desc" placeholder="e.g. March Salary, FD Interest">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <select class="form-select" id="inc-cat">
+        <option>Salary</option>
+        <option>Freelance / Side income</option>
+        <option>Dividends / Interest</option>
+        <option>Rental income</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Credited To</label>
+      <select class="form-select" id="inc-bank">
+      </select>
+    </div>
+    <button class="btn-primary" style="background:var(--green)" onclick="addIncome()">Add Income</button>
+    <button class="btn-ghost" onclick="closeModal('income-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- Edit Expense Modal -->
+
+<div class="modal-overlay" id="edit-expense-modal" onclick="closeModal('edit-expense-modal',event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Edit Expense</div>
+    <input type="hidden" id="edit-exp-id">
+    <div class="form-group">
+      <label class="form-label">Amount (₹)</label>
+      <input class="form-input" type="number" id="edit-exp-amount" placeholder="0">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <input class="form-input" type="text" id="edit-exp-desc" placeholder="What did you spend on?">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <select class="form-select" id="edit-exp-cat">
+        <option>Food</option>
+        <option>Transport</option>
+        <option>Shopping</option>
+        <option>Health</option>
+        <option>Entertainment</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Date</label>
+      <input class="form-input" type="date" id="edit-exp-date">
+    </div>
+    <button class="btn-primary" onclick="saveEditedExpense()">Save Changes</button>
+    <button class="btn-ghost" onclick="closeModal('edit-expense-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- Toast -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ====================== STORAGE ======================
+const STORAGE_KEY = 'kosha_v1';
+const MONTH_KEY   = 'kosha_month';
+const KV_URL      = 'https://ani-tracker-api.aniruddha-p19.workers.dev/';
+
+let kvSaveTimer = null;
+
+const DEFAULT_STATE = {
+  budget: 50000,
+  expenses: [],
+  holdings: [],
+  banks: [],
+  blocked: [],
+  fixed: [],
+  paymentLog: [],
+  income: [],
+  archivedMonths: [],
+  budgetBankId: null,
+  _ccTarget: null,
+  _fxTarget: null,
+  pricesLoaded: false,
+};
+
+function currentMonthStamp() {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth()}`;
+}
+
+function prepareForSave(s) {
+  const toSave = { ...s };
+  delete toSave._ccTarget;
+  delete toSave._fxTarget;
+  delete toSave.pricesLoaded;
+  toSave.holdings = toSave.holdings.map(h => {
+    const { liveOk, change, ...rest } = h;
+    return rest;
+  });
+  return toSave;
+}
+
+// Save to BOTH localStorage (instant) and KV (debounced 1.5s)
+function saveState() {
+  try {
+    const toSave = prepareForSave(state);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+    localStorage.setItem(MONTH_KEY, currentMonthStamp());
+  } catch(e) { console.warn('localStorage save failed', e); }
+
+  // Debounce KV save — wait 1.5s after last change before pushing
+  clearTimeout(kvSaveTimer);
+  kvSaveTimer = setTimeout(() => saveToKV(), 1500);
+}
+
+async function saveToKV() {
+  try {
+    const toSave = prepareForSave(state);
+    toSave._savedAt = new Date().toISOString();
+    await fetch(KV_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(toSave),
+    });
+    setSyncStatus('✓ Synced', 'var(--green)');
+  } catch(e) {
+    console.warn('KV save failed', e);
+    setSyncStatus('⚠ Offline', 'var(--amber)');
+  }
+}
+
+async function loadFromKV() {
+  try {
+    const res  = await fetch(KV_URL, { signal: AbortSignal.timeout(5000) });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data || Object.keys(data).length === 0) return null;
+    return data;
+  } catch(e) {
+    console.warn('KV load failed — using local cache', e);
+    return null;
+  }
+}
+
+function loadFromLocal() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+
+function setSyncStatus(msg, color) {
+  const el = document.getElementById('sync-status');
+  if (el) { el.textContent = msg; el.style.color = color; }
+}
+
+function checkMonthRollover(loaded) {
+  const savedMonth = localStorage.getItem(MONTH_KEY);
+  if (savedMonth && savedMonth !== currentMonthStamp()) {
+    if (!loaded.archivedMonths) loaded.archivedMonths = [];
+
+    // Build correct month label from the saved stamp
+    const [y, m] = savedMonth.split('-').map(Number);
+    const monthName = new Date(y, m, 1).toLocaleString('en-IN', { month: 'long', year: 'numeric' });
+
+    // Archive last month expenses/income — do NOT delete from state.expenses
+    // We keep all expenses but filter by monthStamp in display
+    const lastMonthExp = (loaded.expenses || []).filter(e =>
+      !e.monthStamp || e.monthStamp === savedMonth
+    );
+    if (lastMonthExp.length || loaded.income?.length) {
+      // Avoid duplicate archive entries
+      const alreadyArchived = loaded.archivedMonths.some(a => a.month === savedMonth);
+      if (!alreadyArchived) {
+        loaded.archivedMonths.push({
+          month: savedMonth,
+          label: monthName,
+          expenses:   lastMonthExp,
+          income:     loaded.income     || [],
+          paymentLog: (loaded.paymentLog || []),
+        });
+        if (loaded.archivedMonths.length > 12) loaded.archivedMonths.shift();
+      }
+    }
+
+    // Only reset CC — fixed expenses are NOT touched (user controls them)
+    loaded.fixed = (loaded.fixed || []).map(f =>
+      f.type === 'cc' ? { ...f, spentThisMonth: 0, paidThisMonth: 0 } : f
+    );
+
+    showToast('🎉 New month — previous data archived.');
+  }
+  return loaded;
+}
+
+// ====================== STATE ======================
+// Start with local cache immediately so UI isn't blank,
+// then overwrite with KV data once it loads
+const localData = loadFromLocal();
+const state = localData
+  ? { ...DEFAULT_STATE, ...checkMonthRollover(localData), _ccTarget: null, _fxTarget: null, pricesLoaded: false }
+  : { ...DEFAULT_STATE, expenses:[], holdings:[], banks:[], blocked:[], fixed:[], paymentLog:[], income:[] };
+
+// ====================== PERFORMANCE COMPARISON ======================
+async function fetchSensex6mReturn() {
+  const proxies = [
+    q => `https://corsproxy.io/?${encodeURIComponent(q)}`,
+    q => `https://api.allorigins.win/raw?url=${encodeURIComponent(q)}`,
+  ];
+  // Fetch 6 months of Sensex daily data from Yahoo Finance
+  const to   = Math.floor(Date.now() / 1000);
+  const from = to - (186 * 24 * 60 * 60); // ~6 months back
+  const url  = `https://query1.finance.yahoo.com/v8/finance/chart/%5EBSESN?interval=1mo&period1=${from}&period2=${to}`;
+
+  for (const proxy of proxies) {
+    try {
+      const res  = await fetch(proxy(url), { signal: AbortSignal.timeout(8000) });
+      const text = await res.text();
+      const data = JSON.parse(text.contents ?? text);
+      const closes = data?.chart?.result?.[0]?.indicators?.quote?.[0]?.close;
+      if (closes && closes.length >= 2) {
+        const valid = closes.filter(v => v != null);
+        const first = valid[0];
+        const last  = valid[valid.length - 1];
+        return ((last - first) / first) * 100;
+      }
+    } catch(e) { continue; }
+  }
+  return null;
+}
+
+async function fetchPerformanceComparison() {
+  const el = document.getElementById('overview-performance');
+  if (!el) return;
+  el.innerHTML = '<div style="color:var(--text3);font-size:13px;text-align:center;padding:16px">Fetching Sensex data…</div>';
+
+  // Portfolio return from cost basis
+  const totalValue  = totalPortfolio();
+  const totalCost   = totalBuy();
+  const portfolioPct = totalCost > 0 ? ((totalValue - totalCost) / totalCost) * 100 : null;
+
+  // Sensex 6m return
+  const sensexPct = await fetchSensex6mReturn();
+
+  renderPerformanceCard(portfolioPct, sensexPct);
+}
+
+function renderPerformanceCard(portfolioPct, sensexPct) {
+  const el = document.getElementById('overview-performance');
+  if (!el) return;
+
+  if (portfolioPct === null && sensexPct === null) {
+    el.innerHTML = '<div style="color:var(--text3);font-size:13px;text-align:center;padding:16px">Could not load data — check connection</div>';
+    return;
+  }
+
+  const pfmt  = v => v === null ? '—' : (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
+  const pCol  = v => v === null ? 'var(--text3)' : v >= 0 ? 'var(--green)' : 'var(--red)';
+
+  // Bar chart — normalise both to max absolute value
+  const maxAbs = Math.max(Math.abs(portfolioPct ?? 0), Math.abs(sensexPct ?? 0), 1);
+  const barW   = v => v === null ? 0 : Math.abs(v / maxAbs) * 100;
+  const diff   = (portfolioPct !== null && sensexPct !== null) ? portfolioPct - sensexPct : null;
+
+  const bar = (label, pct, color) => `
+    <div style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-size:13px;color:var(--text2)">${label}</span>
+        <span style="font-size:16px;font-weight:700;color:${pCol(pct)}">${pfmt(pct)}</span>
+      </div>
+      <div style="background:var(--surface2);border-radius:99px;height:8px;overflow:hidden">
+        <div style="height:100%;width:${barW(pct)}%;background:${color};border-radius:99px;transition:width 0.6s ease"></div>
+      </div>
+    </div>`;
+
+  const diffBlock = diff !== null ? `
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:12px;color:var(--text3)">vs Sensex (last 6 months)</span>
+      <span style="font-size:15px;font-weight:700;color:${pCol(diff)}">${pfmt(diff)}</span>
+    </div>
+    <div style="font-size:11px;color:var(--text3);margin-top:4px;text-align:right">
+      ${diff >= 0 ? '🐯 Beating the index' : '📉 Trailing the index'}
+    </div>` : '';
+
+  el.innerHTML =
+    bar('Your Portfolio', portfolioPct, portfolioPct >= 0 ? 'var(--green)' : 'var(--red)') +
+    bar('Sensex', sensexPct, sensexPct >= 0 ? 'var(--gold)' : 'var(--red)') +
+    diffBlock;
+}
+
+
+let mfSearchTimer = null;
+
+function debounceMFSearch(query) {
+  clearTimeout(mfSearchTimer);
+  const results = document.getElementById('mf-search-results');
+  const status  = document.getElementById('mf-search-status');
+  const codeStatus = document.getElementById('mf-code-status');
+
+  if (!query || query.length < 3) {
+    results.style.display = 'none';
+    status.textContent = '';
+    return;
+  }
+
+  status.textContent = 'Searching…';
+  codeStatus.textContent = '⏳';
+
+  mfSearchTimer = setTimeout(async () => {
+    try {
+      const res  = await fetch(`https://api.mfapi.in/mf/search?q=${encodeURIComponent(query)}`, { signal: AbortSignal.timeout(6000) });
+      const data = await res.json();
+
+      if (!data || data.length === 0) {
+        results.style.display = 'none';
+        status.textContent = 'No funds found — try a shorter name';
+        codeStatus.textContent = '❌';
+        return;
+      }
+
+      status.textContent = `${data.length} fund${data.length>1?'s':''} found — tap to select`;
+      results.style.display = 'block';
+      results.innerHTML = data.slice(0, 8).map(f => `
+        <div onclick="selectMFResult('${f.schemeCode}','${f.schemeName.replace(/'/g,"\\'")}','${f.fundHouse?.replace(/'/g,"\\'")||''}')"
+          style="padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--border);font-size:13px;transition:background 0.1s"
+          onmouseover="this.style.background='var(--surface2)'" onmouseout="this.style.background=''">
+          <div style="font-weight:500;line-height:1.3">${f.schemeName}</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px">${f.fundHouse||''} · Code: ${f.schemeCode}</div>
+        </div>`).join('');
+    } catch(e) {
+      status.textContent = 'Search failed — check connection';
+      codeStatus.textContent = '❌';
+      results.style.display = 'none';
+    }
+  }, 400);
+}
+
+function selectMFResult(schemeCode, schemeName, fundHouse) {
+  document.getElementById('h-mfname').value  = schemeName;
+  document.getElementById('h-scheme').value  = schemeCode;
+  document.getElementById('mf-search-results').style.display = 'none';
+  document.getElementById('mf-search-status').textContent = `✓ Selected · Code: ${schemeCode}`;
+  document.getElementById('mf-code-status').textContent = '✅';
+  // Try to match AMC dropdown
+  const amc = document.getElementById('h-amc');
+  const opts = Array.from(amc.options).map(o => o.text);
+  const match = opts.find(o => fundHouse && fundHouse.toLowerCase().includes(o.toLowerCase().split(' ')[0]));
+  if (match) amc.value = match;
+}
+
+
+async function fetchStockPrice(symbol) {
+  const ticker = symbol.includes('.') ? symbol : symbol + '.NS';
+  const yfUrl  = `https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1d&range=5d`;
+  const yfUrl2 = `https://query2.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1d&range=5d`;
+
+  const attempts = [
+    `https://corsproxy.io/?url=${encodeURIComponent(yfUrl)}`,
+    `https://corsproxy.io/?url=${encodeURIComponent(yfUrl2)}`,
+    `https://api.allorigins.win/get?url=${encodeURIComponent(yfUrl)}`,
+    `https://api.allorigins.win/get?url=${encodeURIComponent(yfUrl2)}`,
+    `https://corsproxy.io/?${encodeURIComponent(yfUrl)}`,
+  ];
+
+  for (const url of attempts) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+      if (!res.ok) continue;
+      const raw = await res.text();
+      if (!raw || raw.length < 10) continue;
+
+      let parsed;
+      try { parsed = JSON.parse(raw); } catch { continue; }
+
+      // Unwrap allorigins {contents:"..."}
+      if (parsed?.contents) {
+        try { parsed = JSON.parse(parsed.contents); } catch { continue; }
+      }
+      if (parsed?.status?.url) {
+        // allorigins sometimes wraps differently
+        try { parsed = JSON.parse(parsed.contents || '{}'); } catch { continue; }
+      }
+
+      const result = parsed?.chart?.result?.[0];
+      if (!result) continue;
+
+      const meta    = result.meta;
+      const closes  = result.indicators?.quote?.[0]?.close;
+      const price   = meta?.regularMarketPrice || (closes && closes.filter(Boolean).at(-1));
+      const prev    = meta?.chartPreviousClose || meta?.previousClose || (closes && closes.filter(Boolean).at(-2));
+
+      if (!price) continue;
+
+      const change = prev ? ((price - prev) / prev) * 100 : 0;
+      return { price, change: parseFloat(change.toFixed(2)) };
+    } catch (e) { continue; }
+  }
+  return null;
+}
+async function fetchMFNav(schemeCode) {
+  // mfapi.in supports CORS natively — call directly, no proxy needed
+  try {
+    const res  = await fetch(`https://api.mfapi.in/mf/${schemeCode}/latest`, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const nav     = parseFloat(data?.data?.[0]?.nav);
+    const prevNav = parseFloat(data?.data?.[1]?.nav || data?.data?.[0]?.nav);
+    if (isNaN(nav)) return null;
+    const change  = prevNav ? (((nav - prevNav) / prevNav) * 100) : 0;
+    return { price: nav, change: parseFloat(change.toFixed(2)) };
+  } catch (e) {
+    console.warn('MF fetch failed for', schemeCode, e.message);
+    return null;
+  }
+}
+
+async function searchMFScheme(name) {
+  try {
+    const res  = await fetch(`https://api.mfapi.in/mf/search?q=${encodeURIComponent(name)}`, { signal: AbortSignal.timeout(6000) });
+    const data = await res.json();
+    return data?.[0]?.schemeCode || null;
+  } catch { return null; }
+}
+
+async function fetchLivePrices() {
+  const updates = await Promise.all(state.holdings.map(async h => {
+    if (h.type === 'stock') {
+      const result = await fetchStockPrice(h.name);
+      if (result) return { ...h, currentPrice: result.price, change: result.change, liveOk: true };
+    } else if (h.type === 'mf') {
+      // Use stored schemeCode if available, else search
+      let code = h.schemeCode;
+      if (!code) {
+        code = await searchMFScheme(h.name);
+      }
+      if (code) {
+        const result = await fetchMFNav(code);
+        if (result) return { ...h, schemeCode: code, currentPrice: result.price, change: result.change, liveOk: true };
+      }
+    }
+    // Fallback: keep existing price, mark stale
+    return { ...h, liveOk: false };
+  }));
+  state.holdings = updates;
+  state.pricesLoaded = true;
+}
+
+async function refreshPrices() {
+  const spinner = document.getElementById('refreshSpinner');
+  spinner.innerHTML = '<span class="spinner"></span>&nbsp;';
+  await fetchLivePrices();
+  spinner.innerHTML = '';
+  renderAll();
+  const ok     = state.holdings.filter(h => h.liveOk === true).length;
+  const failed = state.holdings.filter(h => h.liveOk === false).length;
+  if (failed === 0)      showToast(`All ${ok} prices updated ✓`);
+  else if (ok === 0)     showToast('Could not fetch prices — check connection');
+  else                   showToast(`${ok} updated · ${failed} unavailable`);
+}
+
+// ====================== FORMAT ======================
+function fmt(n) {
+  if (isNaN(n) || n === null || n === undefined) return '₹—';
+  return '₹' + Math.abs(n).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+}
+function fmtSigned(n) {
+  if (isNaN(n) || n === null || n === undefined) return '₹—';
+  const sign = n < 0 ? '−' : n > 0 ? '+' : '';
+  return sign + '₹' + Math.abs(n).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+}
+function fmtVal(n) {
+  // Like fmt but prefixes minus sign for negative values
+  if (isNaN(n) || n === null || n === undefined) return '₹—';
+  return (n < 0 ? '−' : '') + '₹' + Math.abs(n).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+}
+
+// ====================== CALCULATIONS ======================
+
+// Accrued value of FD based on elapsed time (quarterly compounding)
+function fdAccruedValue(h) {
+  if (!h.startDate) return h.principal || h.buyPrice;
+  const start    = new Date(h.startDate);
+  const now      = new Date();
+  const monthsElapsed = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+  const elapsed  = Math.min(monthsElapsed, h.tenure || monthsElapsed);
+  return Math.round(h.principal * Math.pow(1 + (h.rate/100)/4, 4*(elapsed/12)));
+}
+
+// Accrued value of RD based on instalments paid
+function rdAccruedValue(h) {
+  const paid = h.paidInstalments || 0;
+  const rM   = (h.rate/100) / 12;
+  if (rM === 0) return h.instalment * paid;
+  // Each instalment compounds separately; sum of FV of each instalment
+  let total = 0;
+  for (let i = 1; i <= paid; i++) {
+    total += h.instalment * Math.pow(1 + rM, paid - i + 1);
+  }
+  return Math.round(total);
+}
+
+// Current value of a holding — live for stock/mf, accrued for FD/RD, manual for others
+function holdingCurrentValue(h) {
+  if (h.type === 'fd')  return fdAccruedValue(h);
+  if (h.type === 'rd')  return rdAccruedValue(h);
+  return h.currentPrice * h.qty;
+}
+
+// Cost basis of a holding
+function holdingCostBasis(h) {
+  if (h.type === 'fd')  return h.principal || h.buyPrice;
+  if (h.type === 'rd')  return h.instalment * (h.paidInstalments || 0);
+  return h.buyPrice * h.qty;
+}
+
+function totalPortfolio() {
+  return state.holdings.reduce((s, h) => s + holdingCurrentValue(h), 0);
+}
+function totalBuy() {
+  return state.holdings.reduce((s, h) => s + holdingCostBasis(h), 0);
+}
+function totalBanks() {
+  return state.banks.reduce((s, b) => s + b.balance, 0);
+}
+function totalBlocked() {
+  return state.blocked.reduce((s, b) => s + b.amount, 0);
+}
+function totalFixed() {
+  // Full earmarked amount — always reserved regardless of paid/unpaid status
+  // When paid, bank balance drops but the earmark stays — budget doesn't change
+  return state.fixed
+    .filter(f => f.type !== 'cc' && f.type !== 'sip')
+    .reduce((s, f) => s + f.amount, 0);
+}
+function totalFixedSIP() {
+  // SIPs — full earmarked amount
+  return state.fixed
+    .filter(f => f.type === 'sip')
+    .reduce((s, f) => s + f.amount, 0);
+}
+function totalCCAmount() {
+  return state.fixed.filter(f => f.type === 'cc').reduce((s, f) => s + f.amount, 0);
+}
+function totalSpent() {
+  const curMonth = currentMonthStamp();
+  return state.expenses
+    .filter(e => !e._isFixedPayment && e.monthStamp === curMonth)
+    .reduce((s, e) => s + e.amount, 0);
+}
+function totalIncome() {
+  return state.income.reduce((s, i) => s + i.amount, 0);
+}
+function netWorth() {
+  return totalPortfolio() + totalBanks();
+}
+
+// ====================== RENDER ======================
+function renderAll() {
+  saveState();
+  renderHome();
+  renderTodaysPnL();
+  renderOverview();
+  renderPortfolio();
+  renderBanks();
+  renderPayments();
+  renderExpenses('all');
+  renderExpensePie();
+  renderIncome();
+  if (pastMonthsOpen) renderPastMonths();
+}
+
+// ====================== TODAY'S P&L ======================
+function renderTodaysPnL() {
+  const el = document.getElementById('todays-pnl');
+  if (!el) return;
+
+  const liveHoldings = state.holdings.filter(h =>
+    (h.type === 'stock' || h.type === 'mf') && h.liveOk === true && h.change != null
+  );
+
+  if (liveHoldings.length === 0) {
+    el.innerHTML = `
+      <div style="display:flex;align-items:center;gap:12px;padding:4px 0">
+        <div style="width:40px;height:40px;border-radius:12px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">📊</div>
+        <div style="font-size:13px;color:var(--text3);line-height:1.5;font-weight:500">Tap <b style="color:var(--gold)">Refresh</b> on the Portfolio tab to load live prices</div>
+      </div>`;
+    return;
+  }
+
+  let totalDayPnL = 0;
+  let totalValue  = 0;
+  const rows = liveHoldings.map(h => {
+    const value  = holdingCurrentValue(h);
+    const dayPnL = (h.change / 100) * value;
+    totalDayPnL += dayPnL;
+    totalValue  += value;
+    return { name: h.name, type: h.type, change: h.change, dayPnL, value };
+  }).sort((a, b) => Math.abs(b.dayPnL) - Math.abs(a.dayPnL));
+
+  const weightedPct = totalValue > 0 ? (totalDayPnL / totalValue) * 100 : 0;
+  const isUp  = totalDayPnL >= 0;
+  const color = isUp ? 'var(--green)' : 'var(--red)';
+  const sign  = isUp ? '+' : '−';
+  const arrow = isUp ? '▲' : '▼';
+
+  // Contribution bar — each holding's share of total value, coloured by direction
+  const barHTML = rows.map(r => {
+    const w   = totalValue > 0 ? (r.value / totalValue) * 100 : 0;
+    const col = r.change >= 0 ? 'var(--green)' : 'var(--red)';
+    return `<div title="${r.name}: ${r.change >= 0 ? '+' : ''}${r.change.toFixed(2)}%" style="height:100%;width:${w.toFixed(1)}%;background:${col};opacity:0.8;border-radius:2px"></div>`;
+  }).join('');
+
+  const rowsHTML = rows.slice(0, 5).map(r => {
+    const c   = r.change >= 0 ? 'var(--green)' : 'var(--red)';
+    const s   = r.change >= 0 ? '+' : '';
+    const pnlSign = r.dayPnL >= 0 ? '+' : '−';
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">
+        <div>
+          <div style="font-size:15px;font-weight:700">${r.name}</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:2px;font-weight:500">${r.type.toUpperCase()} · ${fmt(r.value)}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:15px;font-weight:800;color:${c}">${s}${r.change.toFixed(2)}%</div>
+          <div style="font-size:13px;font-weight:600;color:${c}">${pnlSign} ${fmt(Math.abs(r.dayPnL))}</div>
+        </div>
+      </div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+      <div>
+        <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;font-weight:700;margin-bottom:4px">Today's Gain / Loss</div>
+        <div style="font-size:34px;font-weight:800;color:${color};letter-spacing:-1px">${sign} ${fmt(Math.abs(totalDayPnL))}</div>
+        <div style="font-size:13px;font-weight:700;color:${color};margin-top:3px">${arrow} ${weightedPct >= 0 ? '+' : ''}${weightedPct.toFixed(2)}% weighted avg</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--text3);font-weight:500;margin-bottom:4px">${liveHoldings.length} live</div>
+        <div style="font-size:28px;line-height:1;color:${color}">${arrow}</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:2px;height:7px;border-radius:4px;overflow:hidden;margin-bottom:14px;background:var(--surface2)">
+      ${barHTML}
+    </div>
+    ${rowsHTML}
+    ${rows.length > 5 ? `<div style="font-size:12px;color:var(--text3);font-weight:500;text-align:center;padding-top:10px">+${rows.length - 5} more holdings</div>` : ''}`;
+}
+
+// ====================== EXPENSE PIE CHART ======================
+function renderExpensePie() {
+  const el  = document.getElementById('expense-pie-card');
+  const lbl = document.getElementById('exp-month-label');
+  if (!el) return;
+
+  const now = new Date();
+  if (lbl) lbl.textContent = now.toLocaleString('en-IN', { month: 'long', year: 'numeric' });
+
+  const curMonth = currentMonthStamp();
+  const thisMonthExp = state.expenses.filter(e => e.monthStamp === curMonth);
+  if (thisMonthExp.length === 0) {
+    el.innerHTML = '<div style="color:var(--text3);font-size:13px;font-weight:500;text-align:center;padding:16px">No expenses this month yet</div>';
+    return;
+  }
+
+  const CAT_COLORS = {
+    Food: '#DB9C48', Transport: '#4a9e3f', Shopping: '#d95f3b',
+    Health: '#5b9bd5', Entertainment: '#a67dd4', Other: '#9a6a38'
+  };
+
+  // Aggregate by category
+  const totals = {};
+  thisMonthExp.forEach(e => { totals[e.cat] = (totals[e.cat] || 0) + e.amount; });
+  const grand    = Object.values(totals).reduce((s, v) => s + v, 0);
+  const segments = Object.entries(totals)
+    .sort((a, b) => b[1] - a[1])
+    .map(([cat, val]) => ({ cat, val, pct: (val / grand) * 100, color: CAT_COLORS[cat] || '#9a6a38' }));
+
+  // SVG donut — correct cumulative offset math
+  const cx = 70, cy = 70, r = 52, sw = 20;
+  const circ = 2 * Math.PI * r;
+  let cumPct = 0;
+  const slices = segments.map(seg => {
+    const pct    = seg.val / grand;
+    const dash   = pct * circ;
+    const offset = circ - cumPct * circ;
+    cumPct += pct;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none"
+      stroke="${seg.color}" stroke-width="${sw}"
+      stroke-dasharray="${dash} ${circ - dash}"
+      stroke-dashoffset="${offset}"
+      transform="rotate(-90 ${cx} ${cy})"
+      style="transition:stroke-dasharray 0.5s"/>`;
+  }).join('');
+
+  // Biggest category highlight
+  const top = segments[0];
+
+  const legendHTML = segments.map(seg => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:9px">
+        <div style="width:11px;height:11px;border-radius:3px;background:${seg.color};flex-shrink:0"></div>
+        <span style="font-size:14px;font-weight:600">${seg.cat}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:14px;font-weight:800">${fmt(seg.val)}</span>
+        <span style="font-size:12px;color:var(--text3);font-weight:600;min-width:34px;text-align:right">${seg.pct.toFixed(0)}%</span>
+      </div>
+    </div>`).join('');
+
+  el.innerHTML = `
+    <div style="display:flex;gap:18px;align-items:center;margin-bottom:16px">
+      <div style="flex-shrink:0">
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--surface2)" stroke-width="${sw}"/>
+          ${slices}
+          <text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="10" fill="var(--text3)" font-family="-apple-system" font-weight="600">Top</text>
+          <text x="${cx}" y="${cy+7}" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--text)" font-family="-apple-system">${top.cat}</text>
+          <text x="${cx}" y="${cy+22}" text-anchor="middle" font-size="11" fill="${top.color}" font-family="-apple-system" font-weight="bold">${top.pct.toFixed(0)}%</text>
+        </svg>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px">Total Spent</div>
+        <div style="font-size:26px;font-weight:800;color:var(--red);margin-bottom:12px">${fmt(grand)}</div>
+        ${legendHTML}
+      </div>
+    </div>`;
+}
+
+
+function renderHeader() {
+  // Header is now just logo + date, nothing to update dynamically
+}
+
+function renderOverview() {
+  const nw    = netWorth();
+  const pnl   = totalPortfolio() - totalBuy();
+  const pct   = totalBuy() > 0 ? ((pnl / totalBuy()) * 100).toFixed(2) : 0;
+  fetchPerformanceComparison();
+
+  // Net worth card
+  document.getElementById('overview-networth').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Total Net Worth</div>
+        <div style="font-size:30px;font-weight:700;color:var(--green)">${fmt(nw)}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Portfolio P&L</div>
+        <div style="font-size:16px;font-weight:700;color:${pnl>=0?'var(--green)':'var(--red)'}">
+          ${pnl>=0?'+':''}${fmt(pnl)}
+        </div>
+        <div style="font-size:12px;color:${pnl>=0?'var(--green)':'var(--red)'}">${pnl>=0?'+':''}${pct}%</div>
+      </div>
+    </div>
+    <div style="height:1px;background:var(--border);margin:12px 0"></div>
+    <div style="display:flex;justify-content:space-between">
+      <div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:3px">Investments</div>
+        <div style="font-size:15px;font-weight:600">${fmt(totalPortfolio())}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:3px">Bank Balances</div>
+        <div style="font-size:15px;font-weight:600">${fmt(totalBanks())}</div>
+      </div>
+    </div>`;
+
+  // Operational budget breakdown — same formula as home tab
+  const budgetBank    = state.banks.find(x => x.id === state.budgetBankId) ||
+                        state.banks.find(b => b.type === 'Salary') ||
+                        state.banks[0];
+  const bankBal       = getBudgetBankBalance();
+  const blocked       = totalBlocked();
+  const earmarked     = state.fixed.filter(f => f.type !== 'cc').reduce((s,f) => s + Math.max(0, (f.amount||0) - (f.paidThisMonth||0)), 0);
+  const ccOut         = state.fixed.filter(f=>f.type==='cc')
+    .reduce((s,f) => s + Math.max(0,(f.spentThisMonth||0)-(f.paidThisMonth||0)), 0);
+  const cashExp       = state.expenses.filter(e => !e._isFixedPayment && e.via === 'Cash' && e.monthStamp === currentMonthStamp()).reduce((s,e) => s + e.amount, 0);
+  const opBudget      = bankBal - blocked - earmarked - ccOut - cashExp;
+  const bankLabel     = budgetBank?.name || 'Bank';
+
+  const row = (label, val, color='var(--text)') =>
+    `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:13px;color:var(--text2);font-weight:500">${label}</span>
+      <span style="font-size:15px;font-weight:700;color:${color}">${val}</span>
+    </div>`;
+
+  document.getElementById('overview-budget').innerHTML = `
+    ${row(bankLabel + ' Balance', fmt(bankBal), 'var(--blue)')}
+    ${row('− Blocked Funds', fmt(blocked), 'var(--purple)')}
+    ${row('− Earmarked (Fixed + SIP)', fmt(earmarked), 'var(--amber)')}
+    ${row('− CC Outstanding', fmt(ccOut), 'var(--red)')}
+    ${row('− Cash Expenses', fmt(cashExp), 'var(--red)')}
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0">
+      <span style="font-size:15px;font-weight:700">Remaining</span>
+      <span style="font-size:22px;font-weight:800;color:${opBudget > 0 ? 'var(--green)' : 'var(--red)'}">${opBudget < 0 ? '−' : ''}${fmt(Math.abs(opBudget))}</span>
+    </div>`;
+
+  // Bank balances
+  const bankBg = {'HDFC Bank':'#e8f0fe','ICICI Bank':'#fff0e6','SBI':'#e6f0ff','Axis Bank':'#ffe6e6','Kotak Mahindra':'#f5ece6','Other':'#f0ede8'};
+  document.getElementById('overview-banks').innerHTML = state.banks.length
+    ? state.banks.map(b => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:34px;height:34px;border-radius:10px;background:${bankBg[b.name]||'#f0ede8'};display:flex;align-items:center;justify-content:center;font-size:16px">🏦</div>
+          <div>
+            <div style="font-size:14px;font-weight:500">${b.name}</div>
+            <div style="font-size:11px;color:var(--text3)">${b.type} · ••••${b.digits}</div>
+          </div>
+        </div>
+        <div style="font-size:15px;font-weight:700;color:${b.balance<0?'var(--red)':'var(--green)'};">${b.balance<0?'−':''}${fmt(Math.abs(b.balance))}</div>
+      </div>`).join('') + `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0">
+        <span style="font-size:13px;font-weight:600">Total</span>
+        <span style="font-size:15px;font-weight:700">${fmt(totalBanks())}</span>
+      </div>`
+    : '<div style="color:var(--text3);font-size:13px;text-align:center;padding:16px">No bank accounts added</div>';
+}
+
+// ====================== DATE HELPERS ======================
+function currentMonthName() {
+  return new Date().toLocaleString('en-IN', { month: 'long', year: 'numeric' });
+}
+function daysLeftInMonth() {
+  const now = new Date();
+  const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  return lastDay - now.getDate() + 1; // include today
+}
+function daysInMonth() {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+}
+
+// ====================== BALANCE HELPERS ======================
+function setBudgetBank(id) {
+  state.budgetBankId = id;
+  saveState();
+  renderAll();
+  const b = state.banks.find(x => x.id === id);
+  showToast(`${b?.name} set as Budget Account ✓`);
+}
+
+function getBudgetBankBalance() {
+  if (state.budgetBankId) {
+    const b = state.banks.find(x => x.id === state.budgetBankId);
+    if (b) return b.balance;
+  }
+  // Fallback: prefer Salary account, then first bank
+  const salary = state.banks.find(b => b.type === 'Salary');
+  const first  = state.banks[0];
+  return (salary || first)?.balance || 0;
+}
+
+// Keep old name as alias for any other references
+function getHDFCBalance() { return getBudgetBankBalance(); }
+function totalCCOutstanding() {
+  return state.fixed.filter(f => f.type === 'cc')
+    .reduce((s, f) => s + Math.max(0, (f.spentThisMonth||0) - (f.paidThisMonth||0)), 0);
+}
+function totalFixedPending() {
+  return state.fixed.filter(f => f.type !== 'cc')
+    .reduce((s, f) => s + Math.max(0, f.amount - (f.paidThisMonth||0)), 0);
+}
+function hdfcRemaining() {
+  return getHDFCBalance() - totalCCOutstanding() - totalFixedPending() - totalBlocked();
+}
+
+function renderHome() {
+  const now = new Date();
+  const monthName = now.toLocaleString('en-IN', { month: 'long', year: 'numeric' });
+  document.getElementById('month-budget-title').textContent = `${monthName} Budget`;
+
+  // ── OPERATIONAL REMAINING ─────────────────────────────────────────────
+  // Budget Bank Balance          → live, already reflects UPI/bank/fixed payments made
+  // − Blocked Funds              → reserved, untouchable
+  // − All Earmarked Fixed (full) → always reserved whether paid or not
+  // − CC Outstanding             → card spend not yet paid off
+  // − Cash Expenses              → only cash doesn't hit bank balance automatically
+  // ─────────────────────────────────────────────────────────────────────
+
+  const bankBalance   = getBudgetBankBalance();
+
+  const blocked       = totalBlocked();
+
+  const earmarked     = state.fixed
+    .filter(f => f.type !== 'cc')
+    .reduce((s, f) => s + Math.max(0, (f.amount || 0) - (f.paidThisMonth || 0)), 0); // unpaid portion only — paid amounts already left bank balance
+
+  const ccOutstanding = state.fixed
+    .filter(f => f.type === 'cc')
+    .reduce((s, f) => s + Math.max(0, (f.spentThisMonth || 0) - (f.paidThisMonth || 0)), 0);
+
+  const cashExpenses  = state.expenses
+    .filter(e => !e._isFixedPayment && e.via === 'Cash' && e.monthStamp === currentMonthStamp())
+    .reduce((s, e) => s + e.amount, 0);
+
+  const remaining = bankBalance - blocked - earmarked - ccOutstanding - cashExpenses;
+
+  const budgetColor = remaining >= 0 ? 'var(--green)' : 'var(--red)';
+  const budgetEl = document.getElementById('budgetLeft');
+  budgetEl.textContent = (remaining < 0 ? '−' : '') + fmt(Math.abs(remaining));
+  budgetEl.style.color = budgetColor;
+
+  // Show breakdown under the number so it's transparent and verifiable
+  const breakdown = document.getElementById('budget-breakdown');
+  if (breakdown) {
+    const budgetBank = state.banks.find(x => x.id === state.budgetBankId) ||
+                       state.banks.find(b => b.type === 'Salary') || state.banks[0];
+    breakdown.innerHTML = `
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid var(--border)">
+        <span style="color:var(--text2);font-weight:500">${budgetBank?.name || 'Bank'}</span>
+        <span style="font-weight:700">${fmt(bankBalance)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid var(--border)">
+        <span style="color:var(--text2);font-weight:500">− Blocked</span>
+        <span style="color:var(--red);font-weight:700">${fmt(blocked)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid var(--border)">
+        <span style="color:var(--text2);font-weight:500">− Earmarked (fixed + SIP)</span>
+        <span style="color:var(--red);font-weight:700">${fmt(earmarked)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid var(--border)">
+        <span style="color:var(--text2);font-weight:500">− CC Outstanding</span>
+        <span style="color:var(--red);font-weight:700">${fmt(ccOutstanding)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0">
+        <span style="color:var(--text2);font-weight:500">− Cash Expenses</span>
+        <span style="color:var(--red);font-weight:700">${fmt(cashExpenses)}</span>
+      </div>`;
+  }
+
+  // ── DAILY INDICATOR ───────────────────────────────────────────────────
+  const daysLeft   = daysLeftInMonth();
+  const dailyAmt   = daysLeft > 0 ? Math.round(remaining / daysLeft) : 0;
+  const dailyColor = dailyAmt < 500 ? 'var(--red)' : dailyAmt < 1500 ? 'var(--amber)' : 'var(--green)';
+  document.getElementById('daily-indicator').innerHTML =
+    `<span style="color:${dailyColor};font-weight:700">${fmt(dailyAmt)}/day</span> · ${daysLeft} days left`;
+
+  // --- Blocked funds with delete ---
+  document.getElementById('blocked-list').innerHTML = state.blocked.length
+    ? state.blocked.map(b => `
+      <div class="block-card">
+        <div class="block-dot" style="background:var(--purple)"></div>
+        <div class="block-info">
+          <div class="block-name">${b.name}</div>
+          ${b.note ? `<div class="block-note">${b.note}</div>` : ''}
+        </div>
+        <div class="block-amount" style="color:var(--purple);margin-right:10px">${fmt(b.amount)}</div>
+        <button class="delete-btn" onclick="deleteBlocked(${b.id})" title="Remove">✕</button>
+      </div>`).join('')
+    : '<div class="card" style="color:var(--text3);font-size:13px;text-align:center;padding:20px">No blocked funds yet</div>';
+
+  // --- Fixed expenses with delete ---
+  document.getElementById('fixed-list').innerHTML = state.fixed.length
+    ? state.fixed.map(f => renderFxCard(f)).join('')
+    : '<div style="color:var(--text3);font-size:13px;text-align:center;padding:12px">No fixed expenses yet</div>';
+
+}
+
+function holdingRow(h) {
+  const value  = holdingCurrentValue(h);
+  const cost   = holdingCostBasis(h);
+  const pnl    = value - cost;
+  const pnlPct = cost > 0 ? ((pnl/cost)*100).toFixed(2) : '0.00';
+
+  const TYPE_COLORS = { stock:'var(--green)', mf:'var(--blue)', fd:'var(--amber)', rd:'var(--purple)', gold:'#b8860b', bond:'var(--red)', other:'var(--text2)' };
+  const TYPE_LABEL  = { stock:'STOCK', mf:'MF', fd:'FD', rd:'RD', gold:'GOLD', bond:'BOND', other:'OTHER' };
+  const color = TYPE_COLORS[h.type] || 'var(--text2)';
+
+  // Live dot — only for stock/mf
+  const liveDot = (h.type==='stock'||h.type==='mf')
+    ? (h.liveOk===true
+        ? `<span style="width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block;flex-shrink:0"></span>`
+        : `<span style="width:7px;height:7px;background:var(--amber);border-radius:50%;display:inline-block;flex-shrink:0"></span>`)
+    : '';
+
+  // Clean single detail line per type
+  let detailLine = '';
+  if (h.type==='stock') {
+    detailLine = `${h.qty} shares · ₹${(h.currentPrice||0).toLocaleString('en-IN',{maximumFractionDigits:2})}/share · Avg ${fmt(h.buyPrice)}`;
+  } else if (h.type==='mf') {
+    detailLine = `${(h.qty||0).toFixed(3)} units · NAV ₹${(h.currentPrice||0).toLocaleString('en-IN',{maximumFractionDigits:2})} · Avg ${fmt(h.buyPrice)}`;
+  } else if (h.type==='fd') {
+    detailLine = `${h.rate}% p.a. · ${h.tenure}mo${h.maturityDate ? ` · matures ${h.maturityDate}` : ''}`;
+  } else if (h.type==='rd') {
+    detailLine = `${fmt(h.instalment)}/mo · ${h.paidInstalments}/${h.tenure} paid · ${h.rate}% p.a.`;
+  } else if (h.type==='gold') {
+    detailLine = `${h.qty}g · ₹${(h.currentPrice||0).toLocaleString('en-IN',{maximumFractionDigits:0})}/g · Avg ${fmt(h.buyPrice)}/g`;
+  } else if (h.type==='bond') {
+    detailLine = `${h.qty} units · Coupon ${h.couponRate}%${h.maturityDate ? ` · matures ${h.maturityDate}` : ''}`;
+  } else {
+    detailLine = `Invested ${fmt(h.buyPrice)}${h.note ? ` · ${h.note}` : ''}`;
+  }
+
+  // Price display
+  const priceDisplay = h.type==='rd' ? fmt(cost) : fmt(value);
+
+  // Edit button only for stock/mf
+  const editBtn = (h.type==='stock'||h.type==='mf')
+    ? `<button class="delete-btn" onclick="editHolding(${h.id})" title="Edit" style="background:var(--gold-bg);color:var(--gold);margin-bottom:6px">✎</button>`
+    : '';
+
+  return `
+    <div class="stock-row">
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:3px">
+          ${liveDot}
+          <span style="font-size:15px;font-weight:700;color:var(--text)">${h.name}</span>
+          <span style="font-size:9px;font-weight:700;color:${color};background:${color}18;padding:2px 6px;border-radius:4px;letter-spacing:0.5px">${TYPE_LABEL[h.type]||'OTHER'}</span>
+        </div>
+        <div style="font-size:12px;color:var(--text3);font-weight:500">${detailLine}</div>
+      </div>
+      <div class="stock-right" style="flex-shrink:0;margin-left:10px;text-align:right">
+        <div style="font-size:15px;font-weight:800;color:var(--text)">${priceDisplay}</div>
+        <div style="font-size:13px;font-weight:700;color:${pnl>=0?'var(--green)':'var(--red)'};margin-top:3px">${pnl>=0?'+':''}${pnlPct}%</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px;font-weight:500">${pnl>=0?'▲':'▼'} ${fmt(Math.abs(pnl))}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;margin-left:8px;flex-shrink:0;align-self:center">
+        ${editBtn}
+        <button class="delete-btn" onclick="deleteHolding(${h.id})" title="Remove">✕</button>
+      </div>
+    </div>`;
+}
+
+function renderPortfolio(filter='all') {
+  const holdings = filter==='all' ? state.holdings : state.holdings.filter(h=>h.type===filter);
+  document.getElementById('portfolio-list').innerHTML = holdings.length
+    ? holdings.map(holdingRow).join('')
+    : `<div style="padding:24px;text-align:center;color:var(--text3);font-size:13px">
+        No holdings yet.<br><span style="color:var(--green);cursor:pointer;font-weight:500" onclick="openModal('holding-modal')">+ Add your first investment</span>
+       </div>`;
+
+  const total  = holdings.reduce((s,h) => s + holdingCurrentValue(h), 0);
+  const totalC = holdings.reduce((s,h) => s + holdingCostBasis(h), 0);
+  const pnl    = total - totalC;
+  const pct    = totalC > 0 ? ((pnl/totalC)*100).toFixed(2) : 0;
+
+  // Build breakdown by type (always use all holdings for pie, not filtered)
+  const allHoldings = state.holdings;
+  const allTotal    = allHoldings.reduce((s,h) => s + holdingCurrentValue(h), 0);
+  const types       = ['stock','mf','fd','rd','gold','bond','other'];
+  const TYPE_LABELS = { stock:'Stocks', mf:'Mutual Funds', fd:'FDs', rd:'RDs', gold:'Gold', bond:'Bonds', other:'Other' };
+  const TYPE_COLORS = { stock:'#2d7a4f', mf:'#1e6fb5', fd:'#d97706', rd:'#6d4c8e', gold:'#b8860b', bond:'#c0392b', other:'#a09890' };
+
+  const segments = types
+    .map(t => ({ t, val: allHoldings.filter(h=>h.type===t).reduce((s,h)=>s+holdingCurrentValue(h),0) }))
+    .filter(x => x.val > 0);
+
+  // Build SVG donut chart
+  let donutSVG = '';
+  if (segments.length > 0 && allTotal > 0) {
+    const cx = 70, cy = 70, r = 54, stroke = 22;
+    const circumference = 2 * Math.PI * r;
+    let offset = 0;
+    const slices = segments.map(seg => {
+      const pctSlice = seg.val / allTotal;
+      const dashArr  = pctSlice * circumference;
+      const dashOff  = circumference - offset * circumference;
+      const slice    = `<circle cx="${cx}" cy="${cy}" r="${r}"
+        fill="none"
+        stroke="${TYPE_COLORS[seg.t]}"
+        stroke-width="${stroke}"
+        stroke-dasharray="${dashArr} ${circumference - dashArr}"
+        stroke-dashoffset="${dashOff}"
+        transform="rotate(-90 ${cx} ${cy})"
+        style="transition:stroke-dasharray 0.5s"/>`;
+      offset += pctSlice;
+      return slice;
+    }).join('');
+
+    donutSVG = `
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
+        <div style="flex-shrink:0">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="54" fill="none" stroke="var(--surface2)" stroke-width="22"/>
+            ${slices}
+            <text x="70" y="66" text-anchor="middle" style="font-size:11px;fill:var(--text3)">Total</text>
+            <text x="70" y="83" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--text)">${fmt(allTotal).replace('₹','₹')}</text>
+          </svg>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+          ${segments.map(seg => `
+            <div style="display:flex;align-items:center;gap:7px">
+              <div style="width:10px;height:10px;border-radius:2px;background:${TYPE_COLORS[seg.t]};flex-shrink:0"></div>
+              <div style="flex:1;font-size:12px;color:var(--text2)">${TYPE_LABELS[seg.t]}</div>
+              <div style="font-size:12px;font-weight:600">${fmt(seg.val)}</div>
+              <div style="font-size:11px;color:var(--text3);width:34px;text-align:right">${((seg.val/allTotal)*100).toFixed(0)}%</div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  document.getElementById('portfolio-summary').innerHTML = `
+    ${donutSVG}
+    <div style="height:1px;background:var(--border);margin-bottom:12px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font-size:13px;color:var(--text2)">Total Holdings Value</span>
+      <span style="font-size:16px;font-weight:700">${fmt(total)}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font-size:13px;color:var(--text2)">Total Invested</span>
+      <span style="font-size:15px;font-weight:500">${fmt(totalC)}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:13px;color:var(--text2)">Total Profit / Loss</span>
+      <span style="font-size:15px;font-weight:700;color:${pnl>=0?'var(--green)':'var(--red)'}">
+        ${fmtSigned(pnl)} <span style="font-size:12px">(${pct}%)</span>
+      </span>
+    </div>`;
+}
+
+function filterPortfolio(type, el) {
+  document.querySelectorAll('#portfolio-chips .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderPortfolio(type);
+}
+
+function renderBanks() {
+  const bankBg = { 'HDFC Bank':'#e8f0fe','ICICI Bank':'#fff0e6','SBI':'#e6f0ff','Axis Bank':'#ffe6e6','Kotak Mahindra':'#f5ece6','Yes Bank':'#e6f5e6','Other':'#f0ede8' };
+
+  // Auto-assign first bank as budget bank if none set
+  if (!state.budgetBankId && state.banks.length > 0) {
+    // Prefer salary account, then any HDFC, then first bank
+    const salary = state.banks.find(b => b.type === 'Salary');
+    const hdfc   = state.banks.find(b => b.name.toLowerCase().includes('hdfc'));
+    state.budgetBankId = (salary || hdfc || state.banks[0]).id;
+    saveState();
+  }
+
+  const html = state.banks.map(b => {
+    const isBudget = state.budgetBankId === b.id;
+    return `
+    <div class="bank-card" style="${isBudget ? 'border:1.5px solid var(--green);' : ''}">
+      <div class="bank-icon" style="background:${bankBg[b.name]||'#f0ede8'}">🏦</div>
+      <div class="bank-info" style="flex:1">
+        <div class="bank-name">${b.name}</div>
+        <div class="bank-acct">${b.type} · ••••${b.digits}</div>
+        ${isBudget
+          ? `<span style="font-size:10px;font-weight:600;color:var(--green);background:var(--green-bg);padding:2px 7px;border-radius:99px;display:inline-block;margin-top:4px">✓ Budget Account</span>`
+          : `<span onclick="setBudgetBank(${b.id})" style="font-size:10px;color:var(--blue);cursor:pointer;margin-top:4px;display:inline-block">Set as Budget Account</span>`
+        }
+      </div>
+      <div class="bank-balance" style="color:${b.balance < 0 ? 'var(--red)' : 'var(--green)'};margin-right:10px">${b.balance < 0 ? '−' : ''}${fmt(Math.abs(b.balance))}</div>
+      <button class="delete-btn" onclick="deleteBank(${b.id})" title="Remove">✕</button>
+    </div>`;
+  }).join('');
+
+  document.getElementById('bank-list').innerHTML = html || '<div style="color:var(--text3);font-size:13px;text-align:center;padding:20px">No accounts yet — tap + Add to get started</div>';
+  const total = totalBanks();
+  document.getElementById('totalLiquid').textContent = fmt(total);
+  document.getElementById('availableLiquid').textContent = fmt(total - totalBlocked());
+}
+
+function renderExpenses(filter='all') {
+  const catColors = { Food:'green', Transport:'gold', Shopping:'amber', Health:'red', Entertainment:'purple', Other:'blue' };
+  const curMonth = currentMonthStamp();
+  const thisMonth = state.expenses.filter(e => e.monthStamp === curMonth);
+  const filtered = filter === 'all' ? thisMonth : thisMonth.filter(e => e.cat === filter);
+  const sorted = [...filtered].sort((a,b) => b.id - a.id);
+  const html = sorted.map(e => `
+    <div class="card" style="padding:13px 14px;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:500;color:var(--text)">${e.desc}</div>
+          <div style="margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <span class="tag tag-${catColors[e.cat]||'green'}">${e.cat}</span>
+            ${e.via ? `<span style="font-size:11px;color:var(--text3)">via ${e.via}</span>` : ''}
+            <span style="font-size:11px;color:var(--text3)">${e.date}</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-left:10px;flex-shrink:0">
+          <div style="font-size:15px;font-weight:700;color:var(--red)">−${fmt(e.amount)}</div>
+          <button class="delete-btn" style="background:var(--gold-bg);color:var(--gold)" onclick="editExpense(${e.id})" title="Edit">✎</button>
+          <button class="delete-btn" onclick="deleteExpense(${e.id})" title="Delete">✕</button>
+        </div>
+      </div>
+    </div>`).join('');
+  document.getElementById('expense-list').innerHTML = html || '<div style="color:var(--text3);font-size:13px;text-align:center;padding:40px">No expenses found</div>';
+}
+
+function filterExpenses(cat, el) {
+  document.querySelectorAll('#exp-chips .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderExpenses(cat);
+  renderExpensePie();
+}
+
+let pastMonthsOpen = false;
+function togglePastMonths() {
+  pastMonthsOpen = !pastMonthsOpen;
+  const list = document.getElementById('past-months-list');
+  const tog  = document.getElementById('past-months-toggle');
+  if (!list || !tog) return;
+  if (pastMonthsOpen) {
+    list.style.display = 'block';
+    tog.textContent = 'Hide ▴';
+    renderPastMonths();
+  } else {
+    list.style.display = 'none';
+    tog.textContent = 'Show ▾';
+  }
+}
+
+function renderPastMonths() {
+  const list = document.getElementById('past-months-list');
+  if (!list) return;
+  const archived = [...(state.archivedMonths || [])].reverse(); // most recent first
+  if (archived.length === 0) {
+    list.innerHTML = '<div style="color:var(--text3);font-size:13px;text-align:center;padding:20px">No past months archived yet</div>';
+    return;
+  }
+  const CAT_COLORS = { Food:'#DB9C48', Transport:'#4a9e3f', Shopping:'#d95f3b', Health:'#5b9bd5', Entertainment:'#a67dd4', Other:'#9a6a38' };
+  list.innerHTML = archived.map(m => {
+    const total = m.expenses.reduce((s, e) => s + e.amount, 0);
+    const totals = {};
+    m.expenses.forEach(e => { totals[e.cat] = (totals[e.cat] || 0) + e.amount; });
+    const topCats = Object.entries(totals).sort((a,b) => b[1]-a[1]).slice(0, 3);
+    return `
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span style="font-size:15px;font-weight:700">${m.label}</span>
+        <span style="font-size:18px;font-weight:800;color:var(--red)">−${fmt(total)}</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+        ${topCats.map(([cat, val]) => `
+          <span style="font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;background:${CAT_COLORS[cat]||'#9a6a38'}22;color:${CAT_COLORS[cat]||'#9a6a38'}">${cat} ${fmt(val)}</span>
+        `).join('')}
+      </div>
+      <details>
+        <summary style="font-size:12px;color:var(--gold);font-weight:600;cursor:pointer;list-style:none">${m.expenses.length} transactions — tap to expand</summary>
+        <div style="margin-top:10px">
+          ${m.expenses.slice().reverse().map(e => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+              <div>
+                <div style="font-size:13px;font-weight:600">${e.desc}</div>
+                <div style="font-size:11px;color:var(--text3);margin-top:2px">${e.cat} · ${e.date}</div>
+              </div>
+              <div style="font-size:13px;font-weight:700;color:var(--red)">−${fmt(e.amount)}</div>
+            </div>`).join('')}
+        </div>
+      </details>
+    </div>`;
+  }).join('');
+}
+
+// ====================== FIXED CARD RENDERERS ======================
+function renderFxCard(f) {
+  if (f.type === 'cc')  return renderCCCard(f);
+  if (f.type === 'sip') return renderSIPCard(f);
+  return renderFixedCard(f);
+}
+
+function renderCCCard(f) {
+  const outstanding = Math.max(0, (f.spentThisMonth || 0) - (f.paidThisMonth || 0));
+  // Utilisation = outstanding / credit limit (not total spent)
+  const pct = f.amount > 0 ? Math.min(100, (outstanding / f.amount) * 100) : 0;
+  const barColor = pct > 80 ? 'var(--red)' : pct > 50 ? 'var(--amber)' : 'var(--green)';
+  const fullyPaid = outstanding === 0 && (f.spentThisMonth || 0) > 0;
+  return `
+  <div class="fx-card">
+    <div class="fx-card-header">
+      <div class="fx-icon-wrap">${f.icon}</div>
+      <div class="fx-meta">
+        <div class="fx-name">${f.name}</div>
+        <div class="fx-due">Limit ${fmt(f.amount)} · Due ${f.due}</div>
+      </div>
+      <button class="delete-btn" onclick="deleteFixed(${f.id})" title="Remove">✕</button>
+    </div>
+    <div class="fx-card-body">
+      <div class="fx-stats">
+        <div class="fx-stat"><div class="fx-stat-val" style="color:var(--amber)">${fmt(f.spentThisMonth||0)}</div><div class="fx-stat-label">Spent</div></div>
+        <div class="fx-stat"><div class="fx-stat-val" style="color:var(--green)">${fmt(f.paidThisMonth||0)}</div><div class="fx-stat-label">Paid</div></div>
+        <div class="fx-stat"><div class="fx-stat-val" style="color:${outstanding > 0 ? 'var(--red)' : 'var(--green)'}">${fmt(outstanding)}</div><div class="fx-stat-label">Outstanding</div></div>
+      </div>
+      ${fullyPaid
+        ? `<div style="text-align:center;padding:8px 0;font-size:13px;color:var(--green);font-weight:700">✓ Fully paid · 0% utilisation</div>`
+        : `<div class="fx-progress-wrap">
+            <div class="fx-progress-labels">
+              <span>Utilisation: <b style="color:${barColor}">${pct.toFixed(0)}%</b></span>
+              <span>${fmt(outstanding)} outstanding</span>
+            </div>
+            <div class="fx-progress-bar"><div class="fx-progress-fill" style="width:${pct}%;background:${barColor}"></div></div>
+          </div>`
+      }
+      <div class="fx-btn-row">
+        <button class="btn-action btn-spend"   onclick="openCCSpend(${f.id})">+ Add Spend</button>
+        <button class="btn-action btn-paybill" onclick="openCCPay(${f.id})">💸 Pay Bill</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderFixedCard(f) {
+  const paid      = f.paidThisMonth || 0;
+  const pending   = Math.max(0, f.amount - paid);
+  const fullyPaid = paid >= f.amount;
+  const pct       = f.amount > 0 ? Math.min(100, (paid / f.amount) * 100) : 0;
+  const barColor  = pct >= 100 ? 'var(--green)' : pct >= 50 ? 'var(--blue)' : 'var(--amber)';
+
+  return `
+  <div class="fx-card">
+    <div class="fx-card-header">
+      <div class="fx-icon-wrap">${f.icon}</div>
+      <div class="fx-meta">
+        <div class="fx-name">${f.name}</div>
+        <div class="fx-due">Due: ${f.due}</div>
+      </div>
+      <button class="delete-btn" onclick="deleteFixed(${f.id})" title="Remove">✕</button>
+    </div>
+    <div class="fx-card-body">
+      ${fullyPaid
+        ? `<!-- fully paid state -->
+           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+             <span style="font-size:13px;color:var(--text3)">Earmarked</span>
+             <span style="font-size:14px;font-weight:600">${fmt(f.amount)}</span>
+           </div>
+           <div class="fx-progress-bar" style="margin-bottom:10px">
+             <div class="fx-progress-fill" style="width:100%;background:var(--green)"></div>
+           </div>
+           <div style="text-align:center;font-size:12px;color:var(--green);font-weight:600;padding:2px 0">✓ Fully paid this month</div>`
+        : `<!-- pending state -->
+           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+             <div>
+               <div style="font-size:11px;color:var(--text3);margin-bottom:2px">Remaining to pay</div>
+               <div style="font-size:20px;font-weight:700;color:var(--amber);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif">${fmt(pending)}</div>
+             </div>
+             <div style="text-align:right">
+               <div style="font-size:11px;color:var(--text3);margin-bottom:2px">Paid so far</div>
+               <div style="font-size:15px;font-weight:600;color:var(--green)">${fmt(paid)}</div>
+             </div>
+           </div>
+           <div style="margin-bottom:4px">
+             <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-bottom:4px">
+               <span>₹0</span><span>${Math.round(pct)}% paid</span><span>${fmt(f.amount)}</span>
+             </div>
+             <div class="fx-progress-bar">
+               <div class="fx-progress-fill" style="width:${pct}%;background:${barColor}"></div>
+             </div>
+           </div>
+           <button class="btn-action btn-markpaid" style="width:100%;margin-top:10px" onclick="openFxPay(${f.id})">Mark Payment</button>`
+      }
+    </div>
+  </div>`;
+}
+
+function renderSIPCard(f) {
+  const paid      = f.paidThisMonth || 0;
+  const pending   = Math.max(0, f.amount - paid);
+  const fullyPaid = paid >= f.amount;
+  const pct       = f.amount > 0 ? Math.min(100, (paid / f.amount) * 100) : 0;
+
+  return `
+  <div class="fx-card">
+    <div class="fx-card-header">
+      <div class="fx-icon-wrap">${f.icon || '📈'}</div>
+      <div class="fx-meta">
+        <div class="fx-name">${f.name}</div>
+        <div class="fx-due" style="display:flex;align-items:center;gap:5px">
+          <span class="tag tag-purple" style="font-size:10px;padding:2px 6px">SIP</span>
+          <span>${f.due || 'Monthly'}</span>
+        </div>
+      </div>
+      <button class="delete-btn" onclick="deleteFixed(${f.id})" title="Remove">✕</button>
+    </div>
+    <div class="fx-card-body">
+      ${fullyPaid
+        ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+             <span style="font-size:13px;color:var(--text3)">SIP Amount</span>
+             <span style="font-size:14px;font-weight:600">${fmt(f.amount)}</span>
+           </div>
+           <div class="fx-progress-bar" style="margin-bottom:10px">
+             <div class="fx-progress-fill" style="width:100%;background:var(--purple)"></div>
+           </div>
+           <div style="text-align:center;font-size:12px;color:var(--purple);font-weight:600;padding:2px 0">✓ SIP invested this month</div>`
+        : `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+             <div>
+               <div style="font-size:11px;color:var(--text3);margin-bottom:2px">Yet to invest</div>
+               <div style="font-size:20px;font-weight:700;color:var(--purple);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif">${fmt(pending)}</div>
+             </div>
+             <div style="text-align:right">
+               <div style="font-size:11px;color:var(--text3);margin-bottom:2px">SIP amount</div>
+               <div style="font-size:15px;font-weight:600">${fmt(f.amount)}</div>
+             </div>
+           </div>
+           <div class="fx-progress-bar" style="margin-bottom:10px">
+             <div class="fx-progress-fill" style="width:${pct}%;background:var(--purple)"></div>
+           </div>
+           <button class="btn-action" style="width:100%;background:var(--purple-bg);color:var(--purple)" onclick="openFxPay(${f.id})">Mark SIP as Invested</button>`
+      }
+    </div>
+  </div>`;
+}
+
+// ====================== PAYMENTS PAGE ======================
+function renderPayments() {
+  const ccItems = state.fixed.filter(f => f.type === 'cc');
+  const fxItems = state.fixed.filter(f => f.type === 'fixed');
+  const totalCCSpent = ccItems.reduce((s,f) => s + (f.spentThisMonth||0), 0);
+  const totalCCPaid  = ccItems.reduce((s,f) => s + (f.paidThisMonth||0), 0);
+  const totalFxPaid  = fxItems.reduce((s,f) => s + (f.paidThisMonth||0), 0);
+  const totalFxPending = fxItems.reduce((s,f) => s + Math.max(0, f.amount-(f.paidThisMonth||0)), 0);
+
+  document.getElementById('pmnt-summary-grid').innerHTML = `
+    <div class="pmnt-grid">
+      <div class="pmnt-stat-card"><div class="pmnt-stat-label">CC Outstanding</div><div class="pmnt-stat-val" style="color:var(--red)">${fmt(totalCCSpent-totalCCPaid)}</div></div>
+      <div class="pmnt-stat-card"><div class="pmnt-stat-label">Fixed Pending</div><div class="pmnt-stat-val" style="color:var(--amber)">${fmt(totalFxPending)}</div></div>
+      <div class="pmnt-stat-card"><div class="pmnt-stat-label">CC Bills Paid</div><div class="pmnt-stat-val" style="color:var(--green)">${fmt(totalCCPaid)}</div></div>
+      <div class="pmnt-stat-card"><div class="pmnt-stat-label">Fixed Paid</div><div class="pmnt-stat-val" style="color:var(--green)">${fmt(totalFxPaid)}</div></div>
+    </div>`;
+
+  document.getElementById('fixed-list-payments').innerHTML = state.fixed.map(f => renderFxCard(f)).join('') ||
+    '<div style="color:var(--text3);font-size:13px;text-align:center;padding:20px">No fixed expenses yet</div>';
+
+  const log = [...state.paymentLog].sort((a,b) => b.id-a.id);
+  document.getElementById('payment-history-list').innerHTML = log.length ? log.map(p => `
+    <div class="phist-row">
+      <div>
+        <div class="phist-name">${p.fxName}</div>
+        <div class="phist-meta">${p.date} · ${p.bank}${p.note ? ' · ' + p.note : ''} · <span class="tag tag-${p.kind==='cc-spend'?'amber':p.kind==='cc-pay'?'green':'blue'}">${p.kind==='cc-spend'?'Card Spend':p.kind==='cc-pay'?'Bill Payment':'Fixed Pay'}</span></div>
+      </div>
+      <div class="phist-amount">−${fmt(p.amount)}</div>
+    </div>`).join('')
+    : '<div style="color:var(--text3);font-size:13px;text-align:center;padding:20px">No payments yet</div>';
+}
+
+// ====================== CC SPEND ======================
+function openCCSpend(id) {
+  const f = state.fixed.find(x => x.id === id);
+  state._ccTarget = id;
+  document.getElementById('cc-spend-title').textContent = `Add Spend — ${f.name}`;
+  document.getElementById('cc-spend-current').textContent = fmt(f.spentThisMonth || 0);
+  document.getElementById('cc-spend-amount').value = '';
+  document.getElementById('cc-spend-desc').value = '';
+  openModal('cc-spend-modal');
+}
+function submitCCSpend() {
+  const f = state.fixed.find(x => x.id === state._ccTarget);
+  const amount = parseFloat(document.getElementById('cc-spend-amount').value);
+  const desc = document.getElementById('cc-spend-desc').value.trim() || f.name + ' purchase';
+  if (!amount) return showToast('Enter an amount');
+  f.spentThisMonth = (f.spentThisMonth || 0) + amount;
+  // Also log as expense
+  state.expenses.push({ id: Date.now(), amount, desc, cat: 'Shopping', date: new Date().toISOString().slice(0,10) , monthStamp: currentMonthStamp() });
+  state.paymentLog.push({ id: Date.now()+1, fxId: f.id, fxName: f.name, kind: 'cc-spend', amount, date: new Date().toISOString().slice(0,10), bank: 'Credit Card', note: desc });
+  closeModal('cc-spend-modal');
+  renderAll();
+  showToast(`Spend of ${fmt(amount)} added to ${f.name} ✓`);
+}
+
+// ====================== CC PAY BILL ======================
+function openCCPay(id) {
+  const f = state.fixed.find(x => x.id === id);
+  state._ccTarget = id;
+  const outstanding = Math.max(0, (f.spentThisMonth||0) - (f.paidThisMonth||0));
+  document.getElementById('cc-pay-title').textContent = `Pay Bill — ${f.name}`;
+  document.getElementById('cc-pay-outstanding').textContent = fmt(outstanding);
+  document.getElementById('cc-pay-amount').value = outstanding || '';
+  const bankSel = document.getElementById('cc-pay-bank');
+  bankSel.innerHTML = state.banks.map(b => `<option value="${b.id}">${b.name} ••••${b.digits} (${fmt(b.balance)})</option>`).join('');
+  openModal('cc-pay-modal');
+}
+function submitCCPay() {
+  const f = state.fixed.find(x => x.id === state._ccTarget);
+  const amount = parseFloat(document.getElementById('cc-pay-amount').value);
+  const bankId = parseInt(document.getElementById('cc-pay-bank').value);
+  const bank = state.banks.find(b => b.id === bankId);
+  if (!amount) return showToast('Enter an amount');
+  // Negative balance allowed — overdraft permitted
+  f.paidThisMonth = (f.paidThisMonth || 0) + amount;
+  bank.balance -= amount;
+  state.paymentLog.push({ id: Date.now(), fxId: f.id, fxName: f.name, kind: 'cc-pay', amount, date: new Date().toISOString().slice(0,10), bank: `${bank.name} ••••${bank.digits}`, note: '' });
+  closeModal('cc-pay-modal');
+  renderAll();
+  showToast(`Bill payment of ${fmt(amount)} recorded ✓`);
+}
+
+// ====================== FIXED PAY ======================
+function toggleFxPayVia() {
+  const via = document.getElementById('fx-pay-via').value;
+  document.getElementById('fx-pay-bank-group').style.display = via === 'bank' ? 'block' : 'none';
+  document.getElementById('fx-pay-cc-group').style.display   = via === 'cc'   ? 'block' : 'none';
+}
+
+function openFxPay(id) {
+  const f = state.fixed.find(x => x.id === id);
+  state._fxTarget = id;
+  const pending = Math.max(0, f.amount - (f.paidThisMonth || 0));
+  document.getElementById('fx-pay-title').textContent    = `Pay — ${f.name}`;
+  document.getElementById('fx-pay-earmarked').textContent = fmt(f.amount);
+  document.getElementById('fx-pay-pending').textContent   = fmt(pending);
+  document.getElementById('fx-pay-amount').value          = pending || '';
+  // Populate bank accounts
+  document.getElementById('fx-pay-bank').innerHTML =
+    state.banks.map(b => `<option value="${b.id}">${b.name} ••••${b.digits} (${fmt(b.balance)})</option>`).join('');
+  // Populate CC cards
+  const cards = state.fixed.filter(f => f.type === 'cc');
+  document.getElementById('fx-pay-cc').innerHTML = cards.length
+    ? cards.map(c => `<option value="${c.id}">${c.name}</option>`).join('')
+    : '<option value="">No cards added</option>';
+  // Reset via to bank
+  document.getElementById('fx-pay-via').value = 'bank';
+  toggleFxPayVia();
+  openModal('fx-pay-modal');
+}
+
+function submitFxPay() {
+  const f      = state.fixed.find(x => x.id === state._fxTarget);
+  const amount = parseFloat(document.getElementById('fx-pay-amount').value);
+  const via    = document.getElementById('fx-pay-via').value;
+  if (!amount) return showToast('Enter an amount');
+
+  f.paidThisMonth = (f.paidThisMonth || 0) + amount;
+
+  if (via === 'bank') {
+    const bankId = parseInt(document.getElementById('fx-pay-bank').value);
+    const bank   = state.banks.find(b => b.id === bankId);
+    if (!bank) return showToast('Select an account');
+    // Negative balance allowed — overdraft permitted
+    bank.balance -= amount;
+    state.expenses.push({ id: Date.now(), amount, desc: f.name + ' payment', cat: 'Other', via: bank.name, date: new Date().toISOString().slice(0,10), _isFixedPayment: true, monthStamp: currentMonthStamp() });
+    state.paymentLog.push({ id: Date.now()+1, fxId: f.id, fxName: f.name, kind: 'fixed', amount, date: new Date().toISOString().slice(0,10), bank: `${bank.name} ••••${bank.digits}`, note: '' });
+    showToast(`${fmt(amount)} paid to ${f.name} via ${bank.name} ✓`);
+  } else {
+    // CC payment — adds to card outstanding
+    const ccId = parseInt(document.getElementById('fx-pay-cc').value);
+    const card = state.fixed.find(fc => fc.id === ccId);
+    if (!card) return showToast('Select a credit card');
+    card.spentThisMonth = (card.spentThisMonth || 0) + amount;
+    state.expenses.push({ id: Date.now(), amount, desc: f.name + ' payment', cat: 'Other', via: card.name, ccId: card.id, date: new Date().toISOString().slice(0,10), _isFixedPayment: true, monthStamp: currentMonthStamp() });
+    state.paymentLog.push({ id: Date.now()+1, fxId: f.id, fxName: f.name, kind: 'fixed-cc', amount, date: new Date().toISOString().slice(0,10), bank: card.name, note: `via ${card.name}` });
+    showToast(`${fmt(amount)} charged to ${card.name} for ${f.name} ✓`);
+  }
+
+  closeModal('fx-pay-modal');
+  renderAll();
+}
+
+// ====================== INCOME ======================
+const incomeIcons = { 'Salary': '💼', 'Freelance / Side income': '💻', 'Dividends / Interest': '📊', 'Rental income': '🏠', 'Other': '💰' };
+const incomeColors = { 'Salary': 'green', 'Freelance / Side income': 'blue', 'Dividends / Interest': 'purple', 'Rental income': 'amber', 'Other': 'green' };
+
+function renderIncome() {
+  const sorted = [...state.income].sort((a,b) => b.id - a.id);
+  const total = totalIncome();
+
+  // Home summary list (last 3 + total)
+  const homeEl = document.getElementById('income-list-home');
+  if (homeEl) {
+    homeEl.innerHTML = `
+      <div class="card" style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <span style="font-size:13px;color:var(--text2);font-weight:500">Total this month</span>
+          <span style="font-size:18px;font-weight:700;color:var(--green);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif">${fmt(total)}</span>
+        </div>
+        <div style="height:1px;background:var(--border);margin-bottom:10px"></div>
+        ${sorted.slice(0,3).map(i => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:18px">${incomeIcons[i.cat]||'💰'}</span>
+              <div>
+                <div style="font-size:14px;font-weight:500">${i.desc}</div>
+                <div style="display:flex;gap:6px;margin-top:3px">
+                  <span class="tag tag-${incomeColors[i.cat]||'green'}">${i.cat}</span>
+                  <span style="font-size:11px;color:var(--text3)">${i.date}</span>
+                </div>
+              </div>
+            </div>
+            <div style="font-size:15px;font-weight:700;color:var(--green)">+${fmt(i.amount)}</div>
+          </div>`).join('')}
+        ${sorted.length > 3 ? `<div style="text-align:center;padding-top:10px;font-size:13px;color:var(--blue);cursor:pointer" onclick="showPage('expenses')">See all income</div>` : ''}
+      </div>`;
+  }
+}
+
+function openIncomeModal() {
+  // Populate bank dropdown fresh each time
+  document.getElementById('inc-bank').innerHTML =
+    `<option value="">Don't credit to account</option>` +
+    state.banks.map(b => `<option value="${b.id}">${b.name} ••••${b.digits}</option>`).join('');
+  openModal('income-modal');
+}
+
+function addIncome() {
+  const amount  = parseFloat(document.getElementById('inc-amount').value);
+  const desc    = document.getElementById('inc-desc').value.trim();
+  const cat     = document.getElementById('inc-cat').value;
+  const bankId  = document.getElementById('inc-bank').value;
+  if (isNaN(amount) || !desc) return showToast('Fill in all fields');
+
+  // Credit bank balance if selected
+  let bankName = '';
+  if (bankId) {
+    const bank = state.banks.find(b => b.id === parseInt(bankId));
+    if (bank) {
+      bank.balance += amount;
+      bankName = `${bank.name} ••••${bank.digits}`;
+    }
+  }
+
+  state.income.push({
+    id: Date.now(), amount, desc, cat,
+    date: new Date().toISOString().slice(0,10),
+    bankId: bankId ? parseInt(bankId) : null,
+    bankName,
+  });
+
+  closeModal('income-modal');
+  document.getElementById('inc-amount').value = '';
+  document.getElementById('inc-desc').value = '';
+  renderAll();
+  showToast(`${fmt(amount)} income added${bankName ? ' → ' + bankName : ''} ✓`);
+}
+
+// ====================== ACTIONS ======================
+function toggleExpVia() {
+  const via = document.getElementById('exp-via').value;
+  document.getElementById('exp-bank-group').style.display  = (via === 'bank' || via === 'upi') ? 'block' : 'none';
+  document.getElementById('exp-cc-group').style.display    = via === 'cc'    ? 'block' : 'none';
+  document.getElementById('exp-fixed-group').style.display = via === 'fixed' ? 'block' : 'none';
+
+  if (via === 'bank' || via === 'upi') {
+    document.getElementById('exp-bank-sel').innerHTML =
+      state.banks.map(b => `<option value="${b.id}">${b.name} ••••${b.digits} (${fmt(b.balance)})</option>`).join('');
+  }
+  if (via === 'cc') {
+    const cards = state.fixed.filter(f => f.type === 'cc');
+    document.getElementById('exp-cc-sel').innerHTML = cards.length
+      ? cards.map(c => `<option value="${c.id}">${c.name}</option>`).join('')
+      : '<option value="">No cards added yet</option>';
+  }
+  if (via === 'fixed') {
+    const fixedItems = state.fixed.filter(f => f.type !== 'cc');
+    document.getElementById('exp-fixed-sel').innerHTML = fixedItems.length
+      ? fixedItems.map(f => {
+          const pending = Math.max(0, f.amount - (f.paidThisMonth||0));
+          return `<option value="${f.id}">${f.name} (₹${pending.toLocaleString('en-IN')} pending)</option>`;
+        }).join('')
+      : '<option value="">No fixed expenses added yet</option>';
+  }
+}
+
+function addExpense() {
+  const amount = parseFloat(document.getElementById('exp-amount').value);
+  const desc   = document.getElementById('exp-desc').value.trim();
+  const cat    = document.getElementById('exp-cat').value;
+  const via    = document.getElementById('exp-via').value;
+  if (isNaN(amount) || !desc) return showToast('Fill in all fields');
+
+  let viaLabel = 'Cash';
+
+  if (via === 'upi' || via === 'bank') {
+    const bankId = parseInt(document.getElementById('exp-bank-sel').value);
+    const bank   = state.banks.find(b => b.id === bankId);
+    if (!bank) return showToast('Select an account');
+    // Negative balance allowed — overdraft permitted
+    bank.balance -= amount;
+    viaLabel = via === 'upi'
+      ? `UPI · ${bank.name} ••••${bank.digits}`
+      : `${bank.name} ••••${bank.digits}`;
+    // Store bankId for precise reversal on delete
+    Object.assign(state.expenses, { _pendingBankId: bankId });
+    state.expenses.push({ id: Date.now(), amount, desc, cat, via: viaLabel, bankId, date: new Date().toISOString().slice(0,10) , monthStamp: currentMonthStamp() });
+  } else if (via === 'cc') {
+    const ccId = parseInt(document.getElementById('exp-cc-sel').value);
+    const card = state.fixed.find(f => f.id === ccId);
+    if (!card) return showToast('Select a credit card');
+    card.spentThisMonth = (card.spentThisMonth || 0) + amount;
+    viaLabel = card.name;
+    state.paymentLog.push({ id: Date.now()+1, fxId: card.id, fxName: card.name, kind: 'cc-spend', amount, date: new Date().toISOString().slice(0,10), bank: 'Credit Card', note: desc });
+    state.expenses.push({ id: Date.now(), amount, desc, cat, via: viaLabel, ccId, date: new Date().toISOString().slice(0,10) , monthStamp: currentMonthStamp() });
+  } else if (via === 'fixed') {
+    const fxId = parseInt(document.getElementById('exp-fixed-sel').value);
+    const fx   = state.fixed.find(f => f.id === fxId);
+    if (!fx) return showToast('Select a fixed expense');
+    fx.paidThisMonth = (fx.paidThisMonth || 0) + amount;
+    viaLabel = `Fixed · ${fx.name}`;
+    state.expenses.push({ id: Date.now(), amount, desc: desc || fx.name, cat, via: viaLabel, fxId, date: new Date().toISOString().slice(0,10), _isFixedPayment: true, monthStamp: currentMonthStamp() });
+    state.paymentLog.push({ id: Date.now()+1, fxId: fx.id, fxName: fx.name, kind: 'fixed', amount, date: new Date().toISOString().slice(0,10), bank: 'Manual entry', note: desc });
+  } else {
+    state.expenses.push({ id: Date.now(), amount, desc, cat, via: viaLabel, date: new Date().toISOString().slice(0,10) , monthStamp: currentMonthStamp() });
+  }
+  closeModal('expense-modal');
+  document.getElementById('exp-amount').value = '';
+  document.getElementById('exp-desc').value = '';
+  document.getElementById('exp-via').value = 'cash';
+  toggleExpVia();
+  renderAll();
+  showToast(`${fmt(amount)} added · ${viaLabel} ✓`);
+}
+
+function editExpense(id) {
+  const e = state.expenses.find(x => x.id === id);
+  if (!e) return;
+  document.getElementById('edit-exp-id').value     = id;
+  document.getElementById('edit-exp-amount').value = e.amount;
+  document.getElementById('edit-exp-desc').value   = e.desc;
+  document.getElementById('edit-exp-cat').value    = e.cat;
+  document.getElementById('edit-exp-date').value   = e.date;
+  openModal('edit-expense-modal');
+}
+
+function saveEditedExpense() {
+  const id     = parseInt(document.getElementById('edit-exp-id').value);
+  const amount = parseFloat(document.getElementById('edit-exp-amount').value);
+  const desc   = document.getElementById('edit-exp-desc').value.trim();
+  const cat    = document.getElementById('edit-exp-cat').value;
+  const date   = document.getElementById('edit-exp-date').value;
+  if (isNaN(amount) || !desc) return showToast('Fill in all fields');
+  state.expenses = state.expenses.map(e =>
+    e.id === id ? { ...e, amount, desc, cat, date } : e
+  );
+  closeModal('edit-expense-modal');
+  renderAll();
+  showToast('Expense updated ✓');
+}
+
+function deleteExpense(id) {
+  const e = state.expenses.find(x => x.id === id);
+  if (!e) return;
+
+  // Reverse the financial effect precisely using stored IDs
+  if (!e._isFixedPayment) {
+    // Bank or UPI — restore bank balance
+    if (e.bankId) {
+      const bank = state.banks.find(b => b.id === e.bankId);
+      if (bank) bank.balance += e.amount;
+    }
+    // CC — reverse card outstanding
+    if (e.ccId) {
+      const card = state.fixed.find(f => f.id === e.ccId);
+      if (card) card.spentThisMonth = Math.max(0, (card.spentThisMonth || 0) - e.amount);
+    }
+  }
+
+  state.expenses = state.expenses.filter(x => x.id !== id);
+  renderAll();
+  showToast('Expense removed · balance restored ✓');
+}
+
+// ====================== HOLDING TYPE SWITCHER ======================
+const PILL_COLORS = {
+  stock: 'var(--green)', mf: 'var(--blue)', fd: 'var(--amber)',
+  rd: 'var(--purple)', gold: '#b8860b', bond: 'var(--red)', other: 'var(--text2)'
+};
+function switchHoldingType(type) {
+  document.getElementById('h-type').value = type;
+  ['stock','mf','fd','rd','gold','bond','other'].forEach(t => {
+    const pill   = document.getElementById(`h-pill-${t}`);
+    const fields = document.getElementById(`h-${t}-fields`);
+    if (pill)   { pill.style.background = t===type ? PILL_COLORS[t] : 'var(--surface2)'; pill.style.color = t===type ? 'white' : 'var(--text2)'; }
+    if (fields) fields.style.display = t===type ? 'block' : 'none';
+  });
+}
+function toggleMFField() {} // legacy no-op
+
+// ====================== FD / RD CALCULATORS ======================
+function calcFDMaturity() {
+  const p      = parseFloat(document.getElementById('h-fd-principal').value) || 0;
+  const r      = parseFloat(document.getElementById('h-fd-rate').value) || 0;
+  const months = parseInt(document.getElementById('h-fd-tenure').value) || 0;
+  if (p && r && months) {
+    const maturity = p * Math.pow(1 + (r/100)/4, 4*(months/12));
+    document.getElementById('h-fd-matval').textContent = fmt(Math.round(maturity));
+    document.getElementById('h-fd-preview').style.display = 'block';
+    const startVal = document.getElementById('h-fd-start').value;
+    if (startVal) {
+      const d = new Date(startVal); d.setMonth(d.getMonth() + months);
+      document.getElementById('h-fd-maturity').value = d.toISOString().slice(0,10);
+    }
+  }
+}
+function calcRDMaturity() {
+  const emi    = parseFloat(document.getElementById('h-rd-instalment').value) || 0;
+  const months = parseInt(document.getElementById('h-rd-tenure').value) || 0;
+  const r      = parseFloat(document.getElementById('h-rd-rate').value) || 0;
+  const paid   = parseInt(document.getElementById('h-rd-paid').value) || 0;
+  if (emi && months && r) {
+    const rM = r/100/12;
+    const maturity = emi * (Math.pow(1+rM,months)-1)/rM * (1+rM);
+    document.getElementById('h-rd-invested').textContent = fmt(emi*paid);
+    document.getElementById('h-rd-matval').textContent   = fmt(Math.round(maturity));
+    document.getElementById('h-rd-preview').style.display = 'block';
+  }
+}
+
+// ====================== ADD HOLDING ======================
+function addHolding() {
+  const type = document.getElementById('h-type').value;
+  let entry  = { id: Date.now(), type };
+
+  if (type === 'stock') {
+    const ticker = document.getElementById('h-ticker').value.trim().toUpperCase();
+    const qty    = parseFloat(document.getElementById('h-qty-stock').value);
+    const buy    = parseFloat(document.getElementById('h-buy-stock').value);
+    if (!ticker || !qty || !buy) return showToast('Ticker, quantity & buy price required');
+    Object.assign(entry, { name: ticker, company: document.getElementById('h-company').value.trim()||ticker,
+      exchange: document.getElementById('h-exchange').value, sector: document.getElementById('h-sector').value,
+      qty, buyPrice: buy, currentPrice: buy, buyDate: document.getElementById('h-buydate-stock').value||null });
+
+  } else if (type === 'mf') {
+    const name = document.getElementById('h-mfname').value.trim();
+    const qty  = parseFloat(document.getElementById('h-qty-mf').value);
+    const buy  = parseFloat(document.getElementById('h-buy-mf').value);
+    if (!name || !qty || !buy) return showToast('Fund name, units & buy NAV required');
+    Object.assign(entry, { name, amc: document.getElementById('h-amc').value,
+      category: document.getElementById('h-mfcat').value,
+      schemeCode: document.getElementById('h-scheme').value.trim()||null,
+      qty, buyPrice: buy, currentPrice: buy,
+      sipAmount: parseFloat(document.getElementById('h-sip').value)||0,
+      buyDate: document.getElementById('h-buydate-mf').value||null });
+
+  } else if (type === 'fd') {
+    const bank = document.getElementById('h-fd-bank').value.trim();
+    const p    = parseFloat(document.getElementById('h-fd-principal').value);
+    const r    = parseFloat(document.getElementById('h-fd-rate').value);
+    const t    = parseInt(document.getElementById('h-fd-tenure').value);
+    if (!bank||!p||!r||!t) return showToast('All FD fields required');
+    const mat = Math.round(p * Math.pow(1+(r/100)/4, 4*(t/12)));
+    Object.assign(entry, { name:`FD – ${bank}`, bank, principal:p, rate:r, tenure:t,
+      startDate: document.getElementById('h-fd-start').value||null,
+      maturityDate: document.getElementById('h-fd-maturity').value||null,
+      maturityValue: mat, qty:1, buyPrice:p, currentPrice:mat });
+
+  } else if (type === 'rd') {
+    const bank = document.getElementById('h-rd-bank').value.trim();
+    const emi  = parseFloat(document.getElementById('h-rd-instalment').value);
+    const t    = parseInt(document.getElementById('h-rd-tenure').value);
+    const r    = parseFloat(document.getElementById('h-rd-rate').value);
+    const paid = parseInt(document.getElementById('h-rd-paid').value)||0;
+    if (!bank||!emi||!t||!r) return showToast('All RD fields required');
+    const rM  = r/100/12;
+    const mat = Math.round(emi*(Math.pow(1+rM,t)-1)/rM*(1+rM));
+    Object.assign(entry, { name:`RD – ${bank}`, bank, instalment:emi, tenure:t, rate:r,
+      paidInstalments:paid, startDate: document.getElementById('h-rd-start').value||null,
+      maturityValue:mat, qty:1, buyPrice:emi*t, currentPrice:emi*paid });
+
+  } else if (type === 'gold') {
+    const qty = parseFloat(document.getElementById('h-gold-qty').value);
+    const buy = parseFloat(document.getElementById('h-gold-buy').value);
+    if (!qty||!buy) return showToast('Quantity & buy price required');
+    const cur = parseFloat(document.getElementById('h-gold-current').value)||buy;
+    Object.assign(entry, { name:`Gold – ${document.getElementById('h-gold-type').value}`,
+      goldType: document.getElementById('h-gold-type').value,
+      qty, buyPrice:buy, currentPrice:cur,
+      buyDate: document.getElementById('h-gold-date').value||null });
+
+  } else if (type === 'bond') {
+    const issuer = document.getElementById('h-bond-issuer').value.trim();
+    const face   = parseFloat(document.getElementById('h-bond-face').value);
+    const qty    = parseFloat(document.getElementById('h-bond-qty').value);
+    if (!issuer||!face||!qty) return showToast('Issuer, face value & quantity required');
+    const cur = parseFloat(document.getElementById('h-bond-current').value)||face;
+    Object.assign(entry, { name:issuer, bondType: document.getElementById('h-bond-type').value,
+      faceValue:face, qty, couponRate: parseFloat(document.getElementById('h-bond-coupon').value)||0,
+      buyPrice:face, currentPrice:cur,
+      maturityDate: document.getElementById('h-bond-maturity').value||null });
+
+  } else if (type === 'other') {
+    const name     = document.getElementById('h-other-name').value.trim();
+    const invested = parseFloat(document.getElementById('h-other-invested').value);
+    if (!name||!invested) return showToast('Name & invested amount required');
+    const cur = parseFloat(document.getElementById('h-other-current').value)||invested;
+    Object.assign(entry, { name, category: document.getElementById('h-other-cat').value.trim(),
+      qty:1, buyPrice:invested, currentPrice:cur,
+      note: document.getElementById('h-other-note').value.trim(),
+      buyDate: document.getElementById('h-other-date').value||null });
+  }
+
+  state.holdings.push(entry);
+  closeModal('holding-modal');
+  renderAll();
+  if (type==='stock'||type==='mf') { showToast('Added — fetching live price…'); fetchLivePrices().then(renderAll); }
+  else showToast(`${entry.name} added ✓`);
+}
+
+function addBank() {
+  const name = document.getElementById('b-name').value;
+  const type = document.getElementById('b-type').value;
+  const digits = document.getElementById('b-digits').value.slice(-4);
+  const balance = parseFloat(document.getElementById('b-balance').value);
+  if (!digits || isNaN(balance)) return showToast('Fill in account digits and balance');
+  state.banks.push({ id: Date.now(), name, type, digits, balance });
+  closeModal('bank-modal');
+  renderAll();
+  showToast('Account added ✓');
+}
+
+function addBlock() {
+  const name   = document.getElementById('bl-name').value.trim();
+  const amount = parseFloat(document.getElementById('bl-amount').value);
+  const note   = document.getElementById('bl-note').value.trim();
+  if (!name || isNaN(amount)) return showToast('Fill in all fields');
+  state.blocked.push({ id: Date.now(), name, amount, note });
+  document.getElementById('bl-name').value = '';
+  document.getElementById('bl-amount').value = '';
+  document.getElementById('bl-note').value = '';
+  closeModal('block-modal');
+  renderAll();
+  showToast('Funds blocked ✓');
+}
+
+function deleteBlocked(id) {
+  state.blocked = state.blocked.filter(x => x.id !== id);
+  renderAll();
+  showToast('Blocked fund removed ✓');
+}
+
+function deleteFixed(id) {
+  const f = state.fixed.find(x => x.id === id);
+  if (!f) return;
+  // Restore any amount already paid back to the budget bank
+  if (f.paidThisMonth > 0) {
+    const bank = state.banks.find(b => b.id === state.budgetBankId) || state.banks[0];
+    if (bank) bank.balance += f.paidThisMonth;
+  }
+  state.fixed = state.fixed.filter(x => x.id !== id);
+  renderAll();
+  showToast(f.name + ' removed ✓');
+}
+
+function deleteBank(id) {
+  if (state.budgetBankId === id) state.budgetBankId = null;
+  state.banks = state.banks.filter(x => x.id !== id);
+  renderAll();
+  showToast('Bank account removed ✓');
+}
+
+function editHolding(id) {
+  const h = state.holdings.find(x => x.id === id);
+  if (!h) return;
+  // Only stock and MF support edit (others have fixed values)
+  switchHoldingType(h.type);
+  if (h.type === 'stock') {
+    document.getElementById('h-ticker').value        = h.name || '';
+    document.getElementById('h-company').value       = h.company || '';
+    document.getElementById('h-exchange').value      = h.exchange || 'NSE';
+    document.getElementById('h-sector').value        = h.sector || 'Other';
+    document.getElementById('h-qty-stock').value     = h.qty || '';
+    document.getElementById('h-buy-stock').value     = h.buyPrice || '';
+    document.getElementById('h-buydate-stock').value = h.buyDate || '';
+  } else if (h.type === 'mf') {
+    document.getElementById('h-mfname').value        = h.name || '';
+    document.getElementById('h-amc').value           = h.amc || '';
+    document.getElementById('h-mfcat').value         = h.category || '';
+    document.getElementById('h-scheme').value        = h.schemeCode || '';
+    document.getElementById('h-qty-mf').value        = h.qty || '';
+    document.getElementById('h-buy-mf').value        = h.buyPrice || '';
+    document.getElementById('h-sip').value           = h.sipAmount || '';
+    document.getElementById('h-buydate-mf').value    = h.buyDate || '';
+  }
+  // Remove old entry — addHolding will push the updated one
+  state.holdings = state.holdings.filter(x => x.id !== id);
+  openModal('holding-modal');
+  showToast(`Editing ${h.name} — save to update`);
+}
+
+function deleteHolding(id) {
+  const h = state.holdings.find(x => x.id === id);
+  if (!h) return;
+  state.holdings = state.holdings.filter(x => x.id !== id);
+  renderAll();
+  showToast((h.name || 'Holding') + ' removed ✓');
+}
+
+function addFixed() {
+  const type   = document.getElementById('fx-type').value;
+  const name   = document.getElementById('fx-name').value.trim();
+  const amount = parseFloat(document.getElementById('fx-amount').value);
+  const due    = document.getElementById('fx-due').value.trim();
+  const icon   = document.getElementById('fx-icon').value;
+  if (!name || !amount) return showToast('Fill in all fields');
+  const entry = { id: Date.now(), type, name, amount, due, icon, paidThisMonth: 0 };
+  if (type === 'cc')  entry.spentThisMonth = 0;
+  if (type === 'sip') entry.icon = entry.icon || '📈';
+  state.fixed.push(entry);
+  document.getElementById('fx-name').value = '';
+  document.getElementById('fx-amount').value = '';
+  document.getElementById('fx-due').value = '';
+  closeModal('fixed-modal');
+  renderAll();
+  showToast('Fixed expense added ✓');
+}
+
+function setBudget() {
+  const amount = parseFloat(document.getElementById('bgt-amount').value);
+  if (!amount) return showToast('Enter a valid amount');
+  state.budget = amount;
+  closeModal('budget-modal');
+  renderAll();
+  showToast('Budget updated ✓');
+}
+
+// ====================== NAV ======================
+let fabOpen = false;
+function toggleFabMenu() {
+  fabOpen = !fabOpen;
+  document.getElementById('fab-menu').classList.toggle('open', fabOpen);
+  document.getElementById('fab-btn').classList.toggle('open', fabOpen);
+  document.getElementById('fab-backdrop').classList.toggle('open', fabOpen);
+}
+function fabAction(type) {
+  toggleFabMenu();
+  if (type === 'income') openIncomeModal();
+  else openModal('expense-modal');
+}
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const navItems = document.querySelectorAll('.nav-item');
+  const pages = ['home','overview','portfolio','banks','expenses'];
+  const idx = pages.indexOf(page);
+  if (idx >= 0) navItems[idx]?.classList.add('active');
+  if (fabOpen) toggleFabMenu();
+  const hide = page === 'portfolio';
+  document.getElementById('fab-btn').style.visibility  = (hide || page==='payments') ? 'hidden' : 'visible';
+  document.getElementById('fab-menu').style.visibility = (hide || page==='payments') ? 'hidden' : 'visible';
+}
+
+// ====================== EXPORT / IMPORT ======================
+function exportData() {
+  try {
+    const toExport = { ...state };
+    delete toExport._ccTarget;
+    delete toExport._fxTarget;
+    delete toExport.pricesLoaded;
+    toExport.holdings = toExport.holdings.map(h => {
+      const { liveOk, change, ...rest } = h;
+      return rest;
+    });
+    toExport._exportedAt  = new Date().toISOString();
+    toExport._exportedFrom = 'Kosha v0.4';
+
+    const json = JSON.stringify(toExport, null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    const date = new Date().toISOString().slice(0, 10);
+    a.href     = url;
+    a.download = `kosha-backup-${date}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Data exported ✓');
+  } catch(e) {
+    showToast('Export failed — try again');
+    console.error(e);
+  }
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const status = document.getElementById('import-status');
+  status.textContent = 'Reading file…';
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      // Basic validation — check it looks like Kosha data
+      if (!parsed.banks && !parsed.holdings && !parsed.expenses) {
+        status.textContent = '❌ Invalid file — not a Kosha backup';
+        return;
+      }
+      // Confirm before overwriting
+      const from = parsed._exportedAt ? ` (exported ${parsed._exportedAt.slice(0,10)})` : '';
+      if (!confirm(`Import Kosha backup${from}?\n\nThis will replace all current data.`)) {
+        status.textContent = 'Import cancelled';
+        event.target.value = '';
+        return;
+      }
+      // Merge into state
+      const fields = ['budget','expenses','holdings','banks','blocked','fixed','paymentLog','income'];
+      fields.forEach(f => { if (parsed[f] !== undefined) state[f] = parsed[f]; });
+      saveState();
+      renderAll();
+      status.style.color = 'var(--green)';
+      status.textContent = `✓ Imported successfully${from}`;
+      showToast('Data imported ✓');
+      // Refresh live prices for stocks/MFs
+      fetchLivePrices().then(renderAll);
+    } catch(err) {
+      status.textContent = '❌ Could not read file — make sure it\'s a valid Kosha JSON';
+      console.error(err);
+    }
+    event.target.value = ''; // reset file input
+  };
+  reader.readAsText(file);
+}
+
+// ====================== MODALS ======================
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id, event) {
+  if (!event || event.target.classList.contains('modal-overlay')) {
+    document.getElementById(id).classList.remove('open');
+  }
+}
+
+// ====================== TOAST ======================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ====================== INIT ======================
+document.getElementById('todayDate').textContent = new Date().toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+
+// Backfill monthStamp on any existing expenses that predate this feature
+if (state.expenses && state.expenses.some(e => !e.monthStamp)) {
+  const cur = currentMonthStamp();
+  state.expenses = state.expenses.map(e => e.monthStamp ? e : { ...e, monthStamp: cur });
+}
+
+// Time-based dark/light mode — light 6am–8pm, dark 8pm–6am
+function applyTimeMode() {
+  const hour = new Date().getHours();
+  const isDay = hour >= 6 && hour < 20;
+  // light-mode class = daytime (default look), no class = dark (night)
+  document.body.classList.toggle('light-mode', isDay);
+  const indicator = document.getElementById('mode-indicator');
+  if (indicator) indicator.textContent = isDay ? '☀' : '🌙';
+}
+applyTimeMode();
+// Re-check every minute in case app is open across the 6am/8pm boundary
+setInterval(applyTimeMode, 60000);
+
+(async () => {
+  // Step 1 — render immediately with local cache so UI is never blank
+  try { renderAll(); } catch(e) { console.error('Initial render failed:', e); }
+
+  // Step 2 — fetch from KV (source of truth) with timeout protection
+  try {
+    setSyncStatus('⟳ Syncing…', 'var(--text3)');
+    const kvData = await loadFromKV();
+
+    if (kvData && Object.keys(kvData).length > 0) {
+      const kvTime    = kvData._savedAt ? new Date(kvData._savedAt) : new Date(0);
+      const localTime = localData?._savedAt ? new Date(localData._savedAt) : new Date(0);
+
+      if (kvTime >= localTime) {
+        const checked = checkMonthRollover(kvData);
+        const fields  = ['budget','expenses','holdings','banks','blocked','fixed','paymentLog','income','budgetBankId','archivedMonths'];
+        fields.forEach(f => { if (checked[f] !== undefined) state[f] = checked[f]; });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(prepareForSave(state)));
+        localStorage.setItem(MONTH_KEY, currentMonthStamp());
+        renderAll();
+      }
+      setSyncStatus('✓ Synced', 'var(--green)');
+    } else if (!kvData && localData) {
+      setSyncStatus('↑ Uploading…', 'var(--amber)');
+      await saveToKV();
+      setSyncStatus('✓ Synced', 'var(--green)');
+    } else {
+      setSyncStatus('✓ Ready', 'var(--green)');
+    }
+  } catch(e) {
+    console.warn('KV sync failed:', e);
+    setSyncStatus('⚠ Offline', 'var(--amber)');
+  }
+
+  // Step 3 — fetch live prices (non-blocking)
+  try {
+    await fetchLivePrices();
+    renderAll();
+  } catch(e) {
+    console.warn('Live prices failed:', e);
+  }
+})();
+</script>
+
+</body>
+</html>
